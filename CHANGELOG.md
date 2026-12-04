@@ -1,5 +1,18 @@
 # Historial de versiones — Sistema SFL FIHNEC
 
+v1.9.0 — 3 de diciembre de 2026
+Participantes: los filtros de tipo y departamento ahora aparecen solo en la pestaña "Todos los participantes"
+Participantes: el botón "Escanear QR" pasó junto a la pestaña "Cumpleañeros" y la casilla "Imprimir etiqueta" a la esquina superior derecha
+Participantes: botones Editar y Eliminar con colores más suaves y apilados
+Fecha de nacimiento (y demás fechas de día/mes/año): recuadro destacado con campos más claros, igual en todos los formularios (editar participante, agregar menor/extranjero, inscripción pública, servidores)
+Formulario público: el botón elegido (Sí/No) se resalta con fondo de color, no solo el borde
+Formulario público: el botón "Cancelar inscripción" ahora está dentro del formulario, junto a "Atrás", en todos los pasos (antes era un enlace suelto abajo)
+Nueva paleta de colores en todo el sistema: grafito y turquesa (reemplaza café y dorado)
+Formulario público: botón Continuar, barra de avance y Sí/No en turquesa; la franja de la bandera conserva sus colores
+Texto pequeño en turquesa oscuro (mejor lectura sobre fondo claro)
+Excel, PDF y PPTX del sistema (inventario, servidores, transporte, reportes, cumpleañeros, informes) con la paleta nueva
+Informe anual: enlace público permanente por año (resumen por nivel, graduados, estado civil, cargo, mapa y departamento, con y sin requisito), descargable en Excel y PPTX; se ve en vivo y se congela solo al terminar el año. Entrada en el Dashboard. Lleva la migración 026
+
 ## v1.8.0 — 18 de noviembre de 2026
 - Formulario público de inscripción al Nivel I rediseñado como asistente de 6 pasos (identificación,
   datos personales, ubicación, datos FIHNEC, contacto de emergencia y revisión), con barra de progreso,

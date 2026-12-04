@@ -137,18 +137,18 @@ export default function AdminLayout() {
             <button
               onClick={() => setMenuEngranaje(a => !a)}
               aria-label="Configuración"
-              className={`flex h-9 w-9 items-center justify-center rounded-lg border transition ${menuEngranaje ? 'border-gold bg-gold/10 text-gold' : 'border-ink/10 text-ink/50 hover:bg-ink/5'}`}
+              className={`flex h-9 w-9 items-center justify-center rounded-lg border transition ${menuEngranaje ? 'border-gold bg-gold/10 text-palm' : 'border-ink/10 text-ink/50 hover:bg-ink/5'}`}
             >
               ⚙️
             </button>
             {menuEngranaje && (
               <div className="absolute right-0 top-full z-10 mt-2 min-w-[210px] rounded-lg border border-ink/10 bg-white py-1.5 shadow-xl">
                 <button onClick={() => { cambiarVista('horizontal'); setMenuEngranaje(false); }}
-                  className={`flex w-full items-center justify-between px-4 py-2 text-left text-xs ${vistaMenu === 'horizontal' ? 'font-semibold text-gold' : 'text-ink/70 hover:bg-ink/5'}`}>
+                  className={`flex w-full items-center justify-between px-4 py-2 text-left text-xs ${vistaMenu === 'horizontal' ? 'font-semibold text-palm' : 'text-ink/70 hover:bg-ink/5'}`}>
                   Vista horizontal {vistaMenu === 'horizontal' && '✓'}
                 </button>
                 <button onClick={() => { cambiarVista('vertical'); setMenuEngranaje(false); }}
-                  className={`flex w-full items-center justify-between px-4 py-2 text-left text-xs ${vistaMenu === 'vertical' ? 'font-semibold text-gold' : 'text-ink/70 hover:bg-ink/5'}`}>
+                  className={`flex w-full items-center justify-between px-4 py-2 text-left text-xs ${vistaMenu === 'vertical' ? 'font-semibold text-palm' : 'text-ink/70 hover:bg-ink/5'}`}>
                   Vista vertical {vistaMenu === 'vertical' && '✓'}
                 </button>
                 <div className="my-1.5 border-t border-ink/10" />
@@ -165,7 +165,7 @@ export default function AdminLayout() {
               </div>
             )}
           </div>
-          <button onClick={salir} className="rounded-lg bg-[#9A6136] px-4 py-2 text-xs font-semibold text-parchment transition hover:bg-[#B57A4A]">
+          <button onClick={salir} className="rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-semibold text-parchment transition hover:bg-[#14918A]">
             Cerrar sesión
           </button>
         </div>
@@ -178,10 +178,10 @@ export default function AdminLayout() {
           {eventoActual ? (
             <div className="flex items-center gap-2 overflow-hidden">
               <span className="flex h-4 w-1 shrink-0 flex-col overflow-hidden rounded-full">
-                <span className="flex-1 bg-[#C9932F]" />
-                <span className="flex-1 bg-[#9A6136]" />
+                <span className="flex-1 bg-[#14A08C]" />
+                <span className="flex-1 bg-[#0F766E]" />
                 <span className="flex-1 bg-[#F59D24]" />
-                <span className="flex-1 bg-[#2F5D3A]" />
+                <span className="flex-1 bg-[#0F766E]" />
               </span>
               <span className="truncate text-xs font-semibold text-gold-light">{eventoActual.nombre}</span>
             </div>
@@ -314,7 +314,7 @@ export default function AdminLayout() {
                   Olvidar Dispositivos Confiables
                 </button>
               )}
-              <button onClick={salir} className="w-full rounded-lg bg-[#9A6136] py-2.5 text-sm font-semibold text-parchment">
+              <button onClick={salir} className="w-full rounded-lg bg-[#0F766E] py-2.5 text-sm font-semibold text-parchment">
                 Cerrar sesión
               </button>
             </div>

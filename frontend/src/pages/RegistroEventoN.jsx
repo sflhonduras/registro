@@ -61,7 +61,7 @@ export default function RegistroEventoN() {
   return (
     <div className="mx-auto max-w-md px-5 py-24">
       <BotonVolver />
-      <p className="text-center text-sm font-semibold uppercase tracking-widest text-gold">Nivel {orden}</p>
+      <p className="text-center text-sm font-semibold uppercase tracking-widest text-palm">Nivel {orden}</p>
       <h1 className="mt-1 text-center font-display text-3xl font-bold text-ink">{evento ? evento.nombre : 'Cargando…'}</h1>
       <p className="mt-2 text-center text-ink/60">Ingresa tu DNI (o pasaporte si eres extranjero) para verificar tu habilitación e inscribirte.</p>
       {evento && <div className="mt-3 text-center"><InfoEvento evento={evento} /></div>}

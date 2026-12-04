@@ -3,8 +3,8 @@
 
 export function Boton({ children, variant = 'red', className = '', ...props }) {
   const colores = {
-    red: 'bg-ember hover:bg-ember-light shadow-sm shadow-ember/20',
-    green: 'bg-[#007334] hover:bg-[#005c29] shadow-sm shadow-[#007334]/20',
+    red: 'bg-palm hover:bg-palm-light shadow-sm shadow-palm/20',
+    green: 'bg-palm hover:bg-palm-light shadow-sm shadow-palm/20',
     blue: 'bg-[#1F3464] hover:opacity-90 shadow-sm shadow-[#1F3464]/20',
   };
   return (
@@ -24,6 +24,19 @@ export function BotonSecundario({ children, className = '', ...props }) {
       type="button"
       {...props}
       className={`rounded-full border border-ink/20 px-6 py-2.5 text-sm font-semibold text-ink/70 transition hover:bg-ink/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/40 ${className}`}
+    >
+      {children}
+    </button>
+  );
+}
+
+// Botón de salida del asistente: rosado suave con letra roja oscura (mismo estilo que "Eliminar").
+export function BotonCancelar({ children = 'Cancelar inscripción', className = '', ...props }) {
+  return (
+    <button
+      type="button"
+      {...props}
+      className={`rounded-full border border-[#EFC9C3] bg-[#FBEAE7] px-5 py-2.5 text-sm font-semibold text-[#A3362B] transition hover:bg-[#F6D9D4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/40 disabled:pointer-events-none disabled:opacity-50 ${className}`}
     >
       {children}
     </button>
@@ -94,4 +107,4 @@ export function CampoGrupo({ etiqueta, children }) {
   );
 }
 
-export const claseInput = 'w-full rounded-lg border border-ink/15 bg-white px-3 py-2.5 text-sm text-ink transition focus:border-ember focus:outline-none focus:ring-4 focus:ring-ember/10';
+export const claseInput = 'w-full rounded-lg border border-ink/15 bg-white px-3 py-2.5 text-sm text-ink transition focus:border-palm focus:outline-none focus:ring-4 focus:ring-palm/15';

@@ -217,7 +217,7 @@ export default function AdminEventos() {
                   {guardandoId === ev.id ? 'Guardando…' : 'Guardar cambios'}
                 </button>
                 <button onClick={() => iniciarNuevoCiclo(ev)} type="button"
-                  className="rounded-full border border-gold/40 px-5 py-2 text-sm font-semibold text-gold hover:bg-gold/10">
+                  className="rounded-full border border-gold/40 px-5 py-2 text-sm font-semibold text-palm hover:bg-gold/10">
                   🔄 Iniciar nuevo ciclo
                 </button>
                 {mensajes[ev.id] && <span className="text-sm text-ink/50">{mensajes[ev.id]}</span>}

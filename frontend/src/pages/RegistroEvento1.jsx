@@ -9,7 +9,7 @@ import ProximasFechas from '../components/ProximasFechas';
 import PromoWhatsApp from '../components/PromoWhatsApp';
 import SelectorFecha from '../components/SelectorFecha';
 import {
-  Boton, BotonSecundario, Encabezado, BanderaHonduras, TarjetaMarca, Campo, CampoGrupo, claseInput,
+  Boton, BotonSecundario, BotonCancelar, Encabezado, BanderaHonduras, TarjetaMarca, Campo, CampoGrupo, claseInput,
 } from '../components/FormularioMarca';
 import {
   zonasDeDepartamento, zonaValidaPara, DEPARTAMENTOS_HONDURAS, MUNICIPIOS_POR_DEPARTAMENTO, CARGOS_FIHNEC,
@@ -49,7 +49,7 @@ function datosParaFormulario(p) {
   };
 }
 
-const claseDni = 'w-full rounded-lg border border-ink/15 bg-white px-3 py-3 text-center font-display text-2xl tracking-widest text-ink transition focus:border-ember focus:outline-none focus:ring-4 focus:ring-ember/10';
+const claseDni = 'w-full rounded-lg border border-ink/15 bg-white px-3 py-3 text-center font-display text-2xl tracking-widest text-ink transition focus:border-palm focus:outline-none focus:ring-4 focus:ring-palm/15';
 
 export default function RegistroEvento1() {
   const confirmar = useConfirmar();
@@ -195,15 +195,15 @@ export default function RegistroEvento1() {
       <div className="min-h-[70vh] bg-parchment px-5 py-14">
         <div className="mx-auto max-w-md">
           <TarjetaMarca className="text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#007334]/10">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#007334" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#0F766E]/10">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F766E" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
             </div>
             <h1 className="mt-4 font-display text-2xl font-bold text-ink">{exito}</h1>
             <p className="mt-3 text-ink/60">Guarda tu número de identificación: lo necesitarás para inscribirte a los siguientes niveles.</p>
 
             {pinAsignado && (
               <div className="mt-6 rounded-2xl border border-gold/30 bg-gold/10 p-6">
-                <p className="text-sm font-semibold uppercase tracking-wide text-gold">Tu PIN personal</p>
+                <p className="text-sm font-semibold uppercase tracking-wide text-palm">Tu PIN personal</p>
                 <p className="mt-2 font-display text-4xl font-bold tracking-[0.3em] text-ink">{pinAsignado}</p>
                 <p className="mt-3 text-sm text-ink/60">
                   Junto con tu número de identificación, vas a necesitar este PIN más adelante para consultar tu información,
@@ -286,7 +286,7 @@ export default function RegistroEvento1() {
           <span>{NOMBRES_PASOS[pasoActual - 1]}</span>
         </div>
         <div className="h-1.5 w-full overflow-hidden rounded-full bg-ink/10">
-          <div className="h-full rounded-full bg-ember transition-all duration-300" style={{ width: `${(pasoActual / TOTAL_PASOS) * 100}%` }} />
+          <div className="h-full rounded-full bg-palm transition-all duration-300" style={{ width: `${(pasoActual / TOTAL_PASOS) * 100}%` }} />
         </div>
 
         <TarjetaMarca className="mt-8">
@@ -359,7 +359,7 @@ export default function RegistroEvento1() {
                   <input type="number" min="0" max="30" value={form.hijos_cantidad} onChange={e => actualizar('hijos_cantidad', e.target.value)} className={claseInput} />
                 </div>
               </Campo>
-              <Navegacion atras={atras} siguiente={siguiente} />
+              <Navegacion atras={atras} siguiente={siguiente} cancelar={cancelarInscripcion} bloqueado={enviando} />
             </div>
           )}
 
@@ -389,7 +389,7 @@ export default function RegistroEvento1() {
                   {zonasDeDepartamento(form.departamento, form.zona).map(z => <option key={z}>{z}</option>)}
                 </select>
               </Campo>
-              <Navegacion atras={atras} siguiente={siguiente} />
+              <Navegacion atras={atras} siguiente={siguiente} cancelar={cancelarInscripcion} bloqueado={enviando} />
             </div>
           )}
 
@@ -405,8 +405,8 @@ export default function RegistroEvento1() {
 
               <CampoGrupo etiqueta="¿Compartes testimonio?">
                 <div className="flex gap-3">
-                  <BotonSecundario onClick={() => actualizar('comparte_testimonio', 'Si')} className={form.comparte_testimonio === 'Si' ? '!border-ember !text-ember' : ''}>Sí</BotonSecundario>
-                  <BotonSecundario onClick={() => setForm(f => ({ ...f, comparte_testimonio: 'No', tiempo_comparte_cantidad: '' }))} className={form.comparte_testimonio === 'No' ? '!border-ember !text-ember' : ''}>No</BotonSecundario>
+                  <BotonSecundario onClick={() => actualizar('comparte_testimonio', 'Si')} className={form.comparte_testimonio === 'Si' ? '!border-palm !bg-palm !text-white shadow-sm' : ''}>Sí</BotonSecundario>
+                  <BotonSecundario onClick={() => setForm(f => ({ ...f, comparte_testimonio: 'No', tiempo_comparte_cantidad: '' }))} className={form.comparte_testimonio === 'No' ? '!border-palm !bg-palm !text-white shadow-sm' : ''}>No</BotonSecundario>
                 </div>
               </CampoGrupo>
               {form.comparte_testimonio === 'Si' && (
@@ -423,8 +423,8 @@ export default function RegistroEvento1() {
 
               <CampoGrupo etiqueta="¿Has recibido SAEL anteriormente?">
                 <div className="flex gap-3">
-                  <BotonSecundario onClick={() => actualizar('ha_recibido_sael', 'Si')} className={form.ha_recibido_sael === 'Si' ? '!border-ember !text-ember' : ''}>Sí</BotonSecundario>
-                  <BotonSecundario onClick={() => setForm(f => ({ ...f, ha_recibido_sael: 'No', cantidad_saeles: '' }))} className={form.ha_recibido_sael === 'No' ? '!border-ember !text-ember' : ''}>No</BotonSecundario>
+                  <BotonSecundario onClick={() => actualizar('ha_recibido_sael', 'Si')} className={form.ha_recibido_sael === 'Si' ? '!border-palm !bg-palm !text-white shadow-sm' : ''}>Sí</BotonSecundario>
+                  <BotonSecundario onClick={() => setForm(f => ({ ...f, ha_recibido_sael: 'No', cantidad_saeles: '' }))} className={form.ha_recibido_sael === 'No' ? '!border-palm !bg-palm !text-white shadow-sm' : ''}>No</BotonSecundario>
                 </div>
               </CampoGrupo>
               {form.ha_recibido_sael === 'Si' && (
@@ -434,7 +434,7 @@ export default function RegistroEvento1() {
                   </div>
                 </Campo>
               )}
-              <Navegacion atras={atras} siguiente={siguiente} />
+              <Navegacion atras={atras} siguiente={siguiente} cancelar={cancelarInscripcion} bloqueado={enviando} />
             </div>
           )}
 
@@ -454,7 +454,7 @@ export default function RegistroEvento1() {
               <Campo etiqueta="Observaciones (opcional)">
                 <textarea rows={3} value={form.observacion} onChange={e => actualizar('observacion', e.target.value)} className={claseInput} placeholder="Opcional" />
               </Campo>
-              <Navegacion atras={atras} siguiente={siguiente} />
+              <Navegacion atras={atras} siguiente={siguiente} cancelar={cancelarInscripcion} bloqueado={enviando} />
             </div>
           )}
 
@@ -484,8 +484,11 @@ export default function RegistroEvento1() {
                   </div>
                 ))}
               </dl>
-              <div className="flex justify-between pt-2">
-                <BotonSecundario onClick={atras}>Atrás</BotonSecundario>
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+                <div className="flex flex-wrap gap-2">
+                  <BotonSecundario onClick={atras}>Atrás</BotonSecundario>
+                  <BotonCancelar onClick={cancelarInscripcion} disabled={enviando} />
+                </div>
                 <Boton onClick={enviar} disabled={enviando} variant="green">
                   {enviando ? 'Enviando…' : actualizarDatos ? 'Guardar y confirmar inscripción' : 'Confirmar inscripción'}
                 </Boton>
@@ -494,25 +497,19 @@ export default function RegistroEvento1() {
           )}
         </TarjetaMarca>
 
-        {vista === 'wizard' && (
-          <div className="mt-4 text-center">
-            <button type="button" disabled={enviando} onClick={cancelarInscripcion}
-              className="text-sm font-semibold text-ink/50 transition hover:text-ember disabled:opacity-50">
-              Cancelar inscripción
-            </button>
-          </div>
-        )}
-
         {vista === 'dni' && <ProximasFechas />}
       </div>
     </div>
   );
 }
 
-function Navegacion({ atras, siguiente }) {
+function Navegacion({ atras, siguiente, cancelar, bloqueado }) {
   return (
-    <div className="flex justify-between pt-2">
-      <BotonSecundario onClick={atras}>Atrás</BotonSecundario>
+    <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+      <div className="flex flex-wrap gap-2">
+        <BotonSecundario onClick={atras}>Atrás</BotonSecundario>
+        {cancelar && <BotonCancelar onClick={cancelar} disabled={bloqueado} />}
+      </div>
       <Boton onClick={siguiente}>Continuar</Boton>
     </div>
   );

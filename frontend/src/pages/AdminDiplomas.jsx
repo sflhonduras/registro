@@ -56,7 +56,7 @@ export default function AdminDiplomas() {
         h2 { font-size: 14px; font-weight: normal; color: #555; margin-top: 0; }
         table { width: 100%; border-collapse: collapse; margin-top: 16px; }
         th, td { border: 1px solid #ccc; padding: 6px 10px; font-size: 12px; text-align: left; }
-        th { background: #f0ede4; }
+        th { background: #E9EDF2; }
       </style></head>
       <body>
         <h1>FIHNEC · Seminario para la Formación de Líderes</h1>
@@ -83,7 +83,7 @@ export default function AdminDiplomas() {
           se está promoviendo ahora mismo.
         </p>
         <Link to="/admin/diplomas/sin-requisitos"
-          className="mt-4 inline-block rounded-full border border-gold/40 px-5 py-2 text-sm font-semibold text-gold hover:bg-gold/10">
+          className="mt-4 inline-block rounded-full border border-gold/40 px-5 py-2 text-sm font-semibold text-palm hover:bg-gold/10">
           📋 Participantes Sin Requisitos
         </Link>
       </div>
@@ -102,7 +102,7 @@ export default function AdminDiplomas() {
 
         <div className="flex gap-2">
           <Link to="/admin/diplomas/sin-requisitos"
-            className="rounded-full bg-[#9A6136] px-5 py-2 text-sm font-semibold text-parchment hover:bg-[#B57A4A]">
+            className="rounded-full bg-[#0F766E] px-5 py-2 text-sm font-semibold text-parchment hover:bg-[#14918A]">
             📋 Participantes Sin Requisitos
           </Link>
           <button onClick={imprimir} disabled={!datos}

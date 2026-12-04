@@ -37,7 +37,7 @@ function NivelesInscritos({ niveles, onEliminar }) {
           <span key={n.orden}
             className={`rounded-full px-3 py-1 text-sm font-medium ${
               n.completo
-                ? (n.fuente === 'graduado' ? 'bg-palm/15 text-palm' : 'bg-gold/15 text-gold')
+                ? (n.fuente === 'graduado' ? 'bg-palm/15 text-palm' : 'bg-gold/15 text-palm')
                 : 'bg-ink/5 text-ink/40'
             }`}>
             Nivel {n.orden} {n.completo && '✓'}
@@ -432,7 +432,7 @@ function ModalEditar({ fila, onCerrar, onGuardado }) {
         </div>
         <p className="mt-1 text-sm text-ink/50">DNI: {fila.dni || '—'} · Capítulo: {fila.capitulo || '—'}</p>
         {fila.participante_id && (
-          <p className="mt-1 text-xs text-gold">Enlazado a un participante real — editar aquí actualiza su registro en Participantes.</p>
+          <p className="mt-1 text-xs text-palm">Enlazado a un participante real — editar aquí actualiza su registro en Participantes.</p>
         )}
 
         {listoParaTrasladar && (
@@ -448,7 +448,7 @@ function ModalEditar({ fila, onCerrar, onGuardado }) {
         <div className="mt-5">
           <div className="flex items-center justify-between">
             <p className="text-sm font-medium text-ink/70">Datos personales</p>
-            <button onClick={async () => { if (editandoDatos && !(await confirmar(CONFIRM_CANCELAR))) return; setEditandoDatos(v => !v); }} className="text-sm font-semibold text-gold hover:underline">
+            <button onClick={async () => { if (editandoDatos && !(await confirmar(CONFIRM_CANCELAR))) return; setEditandoDatos(v => !v); }} className="text-sm font-semibold text-palm hover:underline">
               {editandoDatos ? 'Cancelar edición' : 'Editar datos'}
             </button>
           </div>
@@ -551,7 +551,7 @@ function ModalEditar({ fila, onCerrar, onGuardado }) {
               </select>
             </Campo>
             <button onClick={agregarEvento} disabled={!evento || agregandoEvento}
-              className="mb-0.5 shrink-0 rounded-full border border-gold/40 px-4 py-2.5 text-sm font-semibold text-gold hover:bg-gold/10 disabled:opacity-50">
+              className="mb-0.5 shrink-0 rounded-full border border-gold/40 px-4 py-2.5 text-sm font-semibold text-palm hover:bg-gold/10 disabled:opacity-50">
               {agregandoEvento ? 'Agregando…' : '+ Agregar'}
             </button>
           </div>
@@ -662,7 +662,7 @@ export default function AdminDiplomasSinRequisitos() {
               <tr key={f.id} className={`border-t border-ink/5 hover:bg-gold/10 ${i % 2 === 1 ? 'bg-gold-pale/25' : 'bg-white'}`}>
                 <td className="px-4 py-2.5 font-medium text-ink">
                   {f.nombre_completo}
-                  {f.participante_id && <span className="ml-2 rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-semibold text-gold">enlazado</span>}
+                  {f.participante_id && <span className="ml-2 rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-semibold text-palm">enlazado</span>}
                 </td>
                 <td className="px-4 py-2.5 text-ink/60">{f.dni || '—'}</td>
                 <td className="px-4 py-2.5 text-ink/60">{f.capitulo || '—'}</td>
@@ -672,7 +672,7 @@ export default function AdminDiplomasSinRequisitos() {
                       <span key={n.orden} title={`Nivel ${n.orden}${n.completo ? ` — ${n.fuente === 'graduado' ? 'graduado' : 'asistido sin diploma'}` : ' — sin evidencia'}`}
                         className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold ${
                           n.completo
-                            ? (n.fuente === 'graduado' ? 'bg-palm/20 text-palm' : 'bg-gold/20 text-gold')
+                            ? (n.fuente === 'graduado' ? 'bg-palm/20 text-palm' : 'bg-gold/20 text-palm')
                             : 'bg-ink/5 text-ink/30'
                         }`}>
                         {n.orden}
@@ -682,7 +682,7 @@ export default function AdminDiplomasSinRequisitos() {
                   {f.listo_para_trasladar && <p className="mt-1 text-xs font-medium text-palm">Listo para trasladar</p>}
                 </td>
                 <td className="px-4 py-2.5 text-center">
-                  <button onClick={() => setEditando(f)} className="text-gold hover:underline">Ver / editar</button>
+                  <button onClick={() => setEditando(f)} className="text-palm hover:underline">Ver / editar</button>
                   <button onClick={() => eliminar(f)} className="ml-3 text-ember hover:underline">Eliminar</button>
                 </td>
               </tr>

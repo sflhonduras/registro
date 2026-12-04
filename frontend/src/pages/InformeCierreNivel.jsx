@@ -23,10 +23,10 @@ function MiniGrafica({ datos, color, alto }) {
   return (
     <ResponsiveContainer width="100%" height={alto ?? Math.max(140, datos.length * 40)}>
       <BarChart data={datos} layout="vertical" margin={{ left: 10, right: 30 }}>
-        <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#E7DCC3" />
-        <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: '#8A7B5E' }} />
-        <YAxis type="category" dataKey="etiqueta" width={140} tick={{ fontSize: 12, fill: '#2B2118' }} />
-        <Tooltip cursor={{ fill: '#F1E6CC' }} />
+        <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#DCE3EA" />
+        <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: '#6B7787' }} />
+        <YAxis type="category" dataKey="etiqueta" width={140} tick={{ fontSize: 12, fill: '#17202B' }} />
+        <Tooltip cursor={{ fill: '#E6ECF2' }} />
         <Bar dataKey="total" radius={[0, 6, 6, 0]} fill={color} />
       </BarChart>
     </ResponsiveContainer>
@@ -104,7 +104,7 @@ export default function InformeCierreNivel() {
       <div className="mx-auto max-w-5xl px-6 py-12">
         {/* Encabezado */}
         <div className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-palm">
             Informe Ejecutivo · Junta Directiva de FIHNEC
           </p>
           <h1 className="mt-2 font-display text-4xl font-bold text-ink">
@@ -126,10 +126,10 @@ export default function InformeCierreNivel() {
 
         {/* KPIs */}
         <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Kpi valor={datos.inscritos} etiqueta="Inscritos" color="#C9932F" />
+          <Kpi valor={datos.inscritos} etiqueta="Inscritos" color="#14A08C" />
           <Kpi valor={datos.registrados} etiqueta="Registrados" color="#F59D24" />
           <Kpi valor={datos.desercion ?? '—'} etiqueta="Deserción" color="#B23A2E" />
-          <Kpi valor={datos.porcentaje_desercion != null ? `${datos.porcentaje_desercion}%` : '—'} etiqueta="% Deserción" color="#8A6A3C" />
+          <Kpi valor={datos.porcentaje_desercion != null ? `${datos.porcentaje_desercion}%` : '—'} etiqueta="% Deserción" color="#0F766E" />
         </div>
         {datos.sin_requisitos > 0 && (
           <p className="mt-2 text-center text-xs italic text-ink/40">
@@ -144,7 +144,7 @@ export default function InformeCierreNivel() {
           <TarjetaCategoria titulo="Estado civil"
             conRequisito={datos.estado_civil?.con_requisito} sinRequisito={datos.estado_civil?.sin_requisito} color="#F59D24" />
           <TarjetaCategoria titulo="Cargo en FIHNEC"
-            conRequisito={datos.cargo_fihnec?.con_requisito} sinRequisito={datos.cargo_fihnec?.sin_requisito} color="#C9932F" />
+            conRequisito={datos.cargo_fihnec?.con_requisito} sinRequisito={datos.cargo_fihnec?.sin_requisito} color="#14A08C" />
         </div>
 
         {/* Distribución geográfica: mapa con el total real (con + sin requisito), y el
@@ -156,7 +156,7 @@ export default function InformeCierreNivel() {
         </div>
         <div className="mt-4">
           <TarjetaCategoria titulo="Desglose por departamento"
-            conRequisito={datos.departamento?.con_requisito} sinRequisito={datos.departamento?.sin_requisito} color="#2F5D3A" />
+            conRequisito={datos.departamento?.con_requisito} sinRequisito={datos.departamento?.sin_requisito} color="#0F766E" />
         </div>
 
         {/* Descarga */}

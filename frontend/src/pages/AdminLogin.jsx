@@ -17,12 +17,12 @@ function LlamaFirma({ className = '' }) {
     <svg viewBox="0 0 24 32" className={className} aria-hidden="true">
       <defs>
         <linearGradient id="llamaFueraAdmin" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#E7B85C" />
-          <stop offset="1" stopColor="#C9932F" />
+          <stop offset="0" stopColor="#2BB5A0" />
+          <stop offset="1" stopColor="#14A08C" />
         </linearGradient>
         <linearGradient id="llamaDentroAdmin" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#FBF6EC" />
-          <stop offset="1" stopColor="#E7B85C" />
+          <stop offset="0" stopColor="#F1F4F7" />
+          <stop offset="1" stopColor="#2BB5A0" />
         </linearGradient>
       </defs>
       <path d="M12 2C7 9 4 13 4 19a8 8 0 0 0 16 0c0-4-2-6-3-9-.5 3-2 4-3 3 .5-4-1-8-2-11z" fill="url(#llamaFueraAdmin)" />

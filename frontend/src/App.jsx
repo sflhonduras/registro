@@ -5,6 +5,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import Home from './pages/Home';
 import RegistroEvento1 from './pages/RegistroEvento1';
 import InformeCierreNivel from './pages/InformeCierreNivel';
+import InformeAnual from './pages/InformeAnual';
 import RegistroEnVivo from './pages/RegistroEnVivo';
 import EsperaServidor from './components/EsperaServidor';
 import RegistroEventoN from './pages/RegistroEventoN';
@@ -47,6 +48,7 @@ export default function App() {
         <Route path="/autoconsulta" element={<PublicShell><Autoconsulta /></PublicShell>} />
         <Route path="/servidores/portal" element={<PublicShell><PortalServidor /></PublicShell>} />
         <Route path="/informe/:token" element={<InformeCierreNivel />} />
+        <Route path="/informe-anual/:token" element={<InformeAnual />} />
         <Route path="/en-vivo/:token" element={<RegistroEnVivo />} />
 
         <Route path="/admin">

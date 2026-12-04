@@ -147,9 +147,9 @@ function TablaVersiculos({ titulo, versiculos, onEditar, onAlternar, onEliminar 
             <div key={v.id} className={`rounded-xl border p-3 ${v.activo ? 'border-ink/10' : 'border-ink/10 bg-ink/5 opacity-60'}`}>
               <p className="text-sm italic text-ink/80">&ldquo;{v.texto}&rdquo;</p>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-gold">{v.referencia}</span>
+                <span className="text-xs font-semibold text-palm">{v.referencia}</span>
                 <div className="flex gap-3 text-xs">
-                  <button onClick={() => onEditar(v)} className="font-semibold text-gold hover:underline">Editar</button>
+                  <button onClick={() => onEditar(v)} className="font-semibold text-palm hover:underline">Editar</button>
                   <button onClick={() => onAlternar(v)} className="font-semibold text-palm hover:underline">
                     {v.activo ? 'Desactivar' : 'Activar'}
                   </button>

@@ -64,7 +64,7 @@ function FormularioNuevoItem({ onCrear, taller }) {
 
   if (!abierto) {
     return (
-      <button onClick={() => setAbierto(true)} className="mt-2 text-xs font-semibold text-gold hover:underline">
+      <button onClick={() => setAbierto(true)} className="mt-2 text-xs font-semibold text-palm hover:underline">
         + Agregar {taller ? 'material' : 'ítem'}
       </button>
     );
@@ -134,10 +134,10 @@ function TarjetaCategoriaFija({ categoria, servidores, soloLectura, onGuardarRes
         <p className="font-semibold text-ink">{categoria.nombre}</p>
         <div className="flex flex-wrap items-center gap-2">
           {categoria.responsables.map(r => (
-            <span key={r.id} className="flex items-center gap-1 rounded-full bg-gold/10 px-3 py-1 text-xs font-medium text-gold">
+            <span key={r.id} className="flex items-center gap-1 rounded-full bg-gold/10 px-3 py-1 text-xs font-medium text-palm">
               {r.nombre_completo}
               {!soloLectura && (
-                <button onClick={() => quitarResponsable(r.id)} className="text-gold/60 hover:text-ember">✕</button>
+                <button onClick={() => quitarResponsable(r.id)} className="text-palm/60 hover:text-ember">✕</button>
               )}
             </span>
           ))}

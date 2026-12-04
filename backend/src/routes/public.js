@@ -5,6 +5,7 @@ import { esPasaporte, normalizarIdentificacion, validarPasaporte, validarDniHn, 
 import { MUNICIPIOS_POR_DEPARTAMENTO } from '../municipios.js';
 import { obtenerInformePorToken } from '../informesCierre.js';
 import { generarInformePptx } from '../informePptx.js';
+import { obtenerInformeAnualPorToken, generarExcelAnual, generarPptxAnual } from '../informeAnual.js';
 import { calcularResumenEnVivo } from '../enlaceEnVivo.js';
 
 const router = Router();
@@ -347,6 +348,30 @@ router.get('/informe-publico/:token/pptx', async (req, res) => {
   res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.presentationml.presentation');
   res.setHeader('Content-Disposition', `attachment; filename="Informe_SFL_Nivel_${nivelRomano}.pptx"`);
   res.send(buffer);
+});
+
+// ---- Informe anual (mismo patrón: enlace público permanente por año, sin login) ----
+router.get('/informe-anual-publico/:token', async (req, res) => {
+  const informe = await obtenerInformeAnualPorToken(req.params.token);
+  if (!informe) return res.status(404).json({ error: 'Este enlace no existe o ya no es válido.' });
+  res.json(informe);
+});
+
+router.get('/informe-anual-publico/:token/pptx', async (req, res) => {
+  const informe = await obtenerInformeAnualPorToken(req.params.token);
+  if (!informe) return res.status(404).json({ error: 'Este enlace no existe o ya no es válido.' });
+  const buffer = await generarPptxAnual(informe);
+  res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.presentationml.presentation');
+  res.setHeader('Content-Disposition', `attachment; filename="Informe_Anual_SFL_${informe.anio}.pptx"`);
+  res.send(buffer);
+});
+
+router.get('/informe-anual-publico/:token/excel', async (req, res) => {
+  const informe = await obtenerInformeAnualPorToken(req.params.token);
+  if (!informe) return res.status(404).json({ error: 'Este enlace no existe o ya no es válido.' });
+  res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  res.setHeader('Content-Disposition', `attachment; filename="Informe_Anual_SFL_${informe.anio}.xlsx"`);
+  res.send(generarExcelAnual(informe));
 });
 
 // GET /api/registro-en-vivo/:token -> resumen en vivo completo (total, y los 18

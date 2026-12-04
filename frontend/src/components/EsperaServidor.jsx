@@ -34,13 +34,13 @@ export default function EsperaServidor({ children, tema = 'claro', mensaje = 'pa
   if (listo) return children;
 
   const oscuro = tema === 'oscuro';
-  const colorFondo = oscuro ? '#1B140E' : '#FBF6EC';
-  const colorCirculo = oscuro ? '#2E2115' : '#F1E6CC';
-  const colorIcono = oscuro ? '#E7B85C' : '#9A6136';
-  const colorTitulo = oscuro ? '#FBF6EC' : '#241A12';
-  const colorSubtitulo = oscuro ? '#C9BFA8' : '#8A7B5E';
-  const colorMensaje = oscuro ? '#A79A80' : '#8A7B5E';
-  const colorBotonTexto = oscuro ? '#1B140E' : '#FBF6EC';
+  const colorFondo = oscuro ? '#17202B' : '#F1F4F7';
+  const colorCirculo = oscuro ? '#2B3747' : '#E6ECF2';
+  const colorIcono = oscuro ? '#2BB5A0' : '#0F766E';
+  const colorTitulo = oscuro ? '#F1F4F7' : '#1B2430';
+  const colorSubtitulo = oscuro ? '#B8C2CE' : '#6B7787';
+  const colorMensaje = oscuro ? '#A79A80' : '#6B7787';
+  const colorBotonTexto = oscuro ? '#17202B' : '#F1F4F7';
 
   return (
     <div style={{ minHeight: '100vh', background: colorFondo, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
@@ -48,10 +48,10 @@ export default function EsperaServidor({ children, tema = 'claro', mensaje = 'pa
         <div style={{
           height: 6, borderRadius: 999, overflow: 'hidden', display: 'flex', marginBottom: 28
         }}>
-          <div style={{ flex: 1, background: '#C9932F' }} />
-          <div style={{ flex: 1, background: '#9A6136' }} />
+          <div style={{ flex: 1, background: '#14A08C' }} />
+          <div style={{ flex: 1, background: '#0F766E' }} />
           <div style={{ flex: 1, background: '#F59D24' }} />
-          <div style={{ flex: 1, background: '#2F5D3A' }} />
+          <div style={{ flex: 1, background: '#0F766E' }} />
         </div>
 
         <div style={{
@@ -77,7 +77,7 @@ export default function EsperaServidor({ children, tema = 'claro', mensaje = 'pa
             <button
               onClick={() => window.location.reload()}
               style={{
-                background: '#C9932F', border: 'none', borderRadius: 999, padding: '10px 24px',
+                background: '#14A08C', border: 'none', borderRadius: 999, padding: '10px 24px',
                 fontSize: 13, fontWeight: 600, color: colorBotonTexto, cursor: 'pointer'
               }}
             >
@@ -88,7 +88,7 @@ export default function EsperaServidor({ children, tema = 'claro', mensaje = 'pa
           <>
             <div style={{
               width: 28, height: 28, margin: '0 auto 16px', borderRadius: '50%',
-              border: `3px solid ${oscuro ? '#4A3B28' : '#E7DCC3'}`, borderTopColor: '#C9932F',
+              border: `3px solid ${oscuro ? '#4A3B28' : '#DCE3EA'}`, borderTopColor: '#14A08C',
               animation: 'espera-servidor-spin 0.9s linear infinite'
             }} />
             <p style={{ fontSize: 13, color: colorMensaje, lineHeight: 1.6, margin: 0 }}>

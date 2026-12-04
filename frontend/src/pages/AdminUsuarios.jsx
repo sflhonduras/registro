@@ -15,7 +15,7 @@ const COLOR_ROL = {
   super_admin: 'bg-night text-gold-light',
   admin: 'bg-ember/10 text-ember',
   cocina: 'bg-palm/10 text-palm',
-  estandar: 'bg-gold/10 text-gold',
+  estandar: 'bg-gold/10 text-palm',
   registro: 'bg-palm/10 text-palm',
   consulta: 'bg-ink/10 text-ink/60'
 };
@@ -364,7 +364,7 @@ export default function AdminUsuarios() {
                   </td>
                   <td className="px-4 py-3 text-right">
                     {u.rol !== 'super_admin' && u.rol !== 'cocina' && (
-                      <button onClick={() => setUsuarioPermisos(u)} className="text-gold hover:underline">Permisos</button>
+                      <button onClick={() => setUsuarioPermisos(u)} className="text-palm hover:underline">Permisos</button>
                     )}
                     <button onClick={() => setUsuarioEditando(u)} className="ml-3 text-ink/60 hover:underline">Editar</button>
                     {u.rol !== 'super_admin' && (

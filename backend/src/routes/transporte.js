@@ -226,12 +226,12 @@ router.delete('/transportes/:id/pasajeros/:servidorId', requireModulo('transport
 
 /* ------------------------------ EXPORTACIÓN ------------------------------ */
 
-const NIGHT = '#241A12';
-const GOLD = '#C9932F';
-const BANNER_BG = '#F1E6CC';
-const INK = '#2B2118';
-const INK_SOFT = '#6B5F52';
-const LINEA = '#D8CBAE';
+const NIGHT = '#1B2430';
+const GOLD = '#14A08C';
+const BANNER_BG = '#D3F0EA';
+const INK = '#17202B';
+const INK_SOFT = '#5B6776';
+const LINEA = '#D5DEE7';
 
 async function recolectarTransportes() {
   const eventoRes = await query('SELECT id, nombre FROM eventos WHERE es_actual = TRUE LIMIT 1');
@@ -291,7 +291,7 @@ router.get('/pdf', async (req, res) => {
 
   doc.rect(0, 0, ANCHO, 70).fill(NIGHT);
   doc.fillColor(GOLD).font('Times-Bold').fontSize(17).text('FIHNEC · Seminario para la Formación de Líderes', MARGEN, 20);
-  doc.fillColor('#FBF6EC').font('Helvetica').fontSize(10.5).text(`Manifiesto de transporte${evento ? ' · ' + evento.nombre : ''}`, MARGEN, 44);
+  doc.fillColor('#F1F4F7').font('Helvetica').fontSize(10.5).text(`Manifiesto de transporte${evento ? ' · ' + evento.nombre : ''}`, MARGEN, 44);
   doc.y = 90;
 
   if (transportes.length === 0) {

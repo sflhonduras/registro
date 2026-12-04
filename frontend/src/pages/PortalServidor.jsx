@@ -24,12 +24,12 @@ function LlamaFirma({ className = '' }) {
     <svg viewBox="0 0 24 32" className={className} aria-hidden="true">
       <defs>
         <linearGradient id="llamaFuera" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#E7B85C" />
-          <stop offset="1" stopColor="#C9932F" />
+          <stop offset="0" stopColor="#2BB5A0" />
+          <stop offset="1" stopColor="#14A08C" />
         </linearGradient>
         <linearGradient id="llamaDentro" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#FBF6EC" />
-          <stop offset="1" stopColor="#E7B85C" />
+          <stop offset="0" stopColor="#F1F4F7" />
+          <stop offset="1" stopColor="#2BB5A0" />
         </linearGradient>
       </defs>
       <path d="M12 2C7 9 4 13 4 19a8 8 0 0 0 16 0c0-4-2-6-3-9-.5 3-2 4-3 3 .5-4-1-8-2-11z" fill="url(#llamaFuera)" />
@@ -39,7 +39,7 @@ function LlamaFirma({ className = '' }) {
 }
 
 // Confeti cayendo, hecho con CSS puro — sin agregar ninguna librería nueva al proyecto.
-const COLORES_CONFETI = ['#C9932F', '#E7B85C', '#B23A2E', '#4C7A5C', '#FBF6EC'];
+const COLORES_CONFETI = ['#14A08C', '#2BB5A0', '#B23A2E', '#4C7A5C', '#F1F4F7'];
 function Confeti() {
   const piezas = useMemo(() => Array.from({ length: 60 }, (_, i) => ({
     id: i,
@@ -320,7 +320,7 @@ export default function PortalServidor() {
   if (perfil.debe_cambiar_pin) {
     return (
       <div className="mx-auto max-w-md px-5 py-24">
-        <p className="text-center text-sm font-semibold uppercase tracking-widest text-gold">Portal del Servidor</p>
+        <p className="text-center text-sm font-semibold uppercase tracking-widest text-palm">Portal del Servidor</p>
         <h1 className="mt-1 text-center font-display text-3xl font-bold text-ink">Elige tu propio PIN</h1>
         <p className="mt-2 text-center text-ink/60">
           Por seguridad, antes de continuar debes cambiar el PIN por uno que solo tú conozcas.
@@ -449,7 +449,7 @@ function PanelEstadisticas({ perfil }) {
 
       <div className="mt-3 grid grid-cols-3 gap-3">
         <div className="rounded-xl border border-gold/20 bg-gold/10 p-3 text-center">
-          <p className="font-display text-2xl font-bold text-gold">{perfil.años_servicio ?? '—'}</p>
+          <p className="font-display text-2xl font-bold text-palm">{perfil.años_servicio ?? '—'}</p>
           <p className="mt-0.5 text-[11px] text-ink/50">años en FIHNEC</p>
         </div>
         <div className="rounded-xl border border-palm/20 bg-palm/10 p-3 text-center">
@@ -464,7 +464,7 @@ function PanelEstadisticas({ perfil }) {
 
       <div className="mt-4 flex items-center gap-4 rounded-xl bg-parchment-2 p-4">
         <div className="relative h-16 w-16 shrink-0 rounded-full"
-          style={{ background: `conic-gradient(#C9932F ${preparacionPct * 3.6}deg, #EFE6D3 0deg)` }}>
+          style={{ background: `conic-gradient(#14A08C ${preparacionPct * 3.6}deg, #E3E9EF 0deg)` }}>
           <div className="absolute inset-1.5 flex items-center justify-center rounded-full bg-parchment">
             <span className="text-sm font-bold text-ink">{preparacionPct}%</span>
           </div>
@@ -515,7 +515,7 @@ function TarjetaCumpleañeros({ credenciales }) {
 
   return (
     <div className="relative overflow-hidden rounded-2xl border border-gold/30 bg-gradient-to-br from-gold/10 via-white to-ember/5 p-5 shadow-sm">
-      <p className="text-xs font-semibold uppercase tracking-wide text-gold">
+      <p className="text-xs font-semibold uppercase tracking-wide text-palm">
         🎉 Cumpleañeros de {datos.mes}
       </p>
       <div className="mt-3 space-y-2">
@@ -642,7 +642,7 @@ function MultiSelect({ etiqueta, opciones, valores, onCambiar }) {
             className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
               seleccion.includes(op)
                 ? 'border-gold bg-gold text-night'
-                : 'border-ink/15 text-ink/50 hover:border-gold hover:bg-gold/20 hover:text-gold'
+                : 'border-ink/15 text-ink/50 hover:border-gold hover:bg-gold/20 hover:text-palm'
             }`}>
             {op}
           </button>
@@ -706,7 +706,7 @@ function TabDatos({ perfil, setPerfil, credenciales }) {
       <Tarjeta>
         <div className="flex items-center justify-between">
           <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">Mis datos de contacto</p>
-          <button onClick={() => setEditando(true)} className="text-sm font-semibold text-gold hover:underline">Editar</button>
+          <button onClick={() => setEditando(true)} className="text-sm font-semibold text-palm hover:underline">Editar</button>
         </div>
         <div className="mt-3 grid gap-x-4 gap-y-2 text-sm sm:grid-cols-2">
           <p><strong className="text-ink/70">Celular:</strong> {perfil.celular || '—'}</p>

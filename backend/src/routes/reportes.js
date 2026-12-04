@@ -600,14 +600,14 @@ router.get('/excel', async (req, res) => {
   res.send(buffer);
 });
 
-const NIGHT = '#241A12';
-const GOLD = '#C9932F';
+const NIGHT = '#1B2430';
+const GOLD = '#14A08C';
 const EMBER = '#B23A2E'; // rojo distintivo, solo para reportes de deserción
-const PARCHMENT = '#FBF6EC';
-const BANNER_BG_NORMAL = '#F1E6CC';
+const PARCHMENT = '#F1F4F7';
+const BANNER_BG_NORMAL = '#D3F0EA';
 const BANNER_BG_DESERCION = '#F3DAD6';
-const INK = '#2B2118';
-const LINEA = '#D8CBAE';
+const INK = '#17202B';
+const LINEA = '#D5DEE7';
 
 router.get('/pdf', async (req, res) => {
   const { columnas, filas, evento_resuelto, esDesercion, esRepeticiones, esSinRequisitos, incluyeSinRequisitos } = await construirConsulta(req.query);
@@ -709,7 +709,7 @@ router.get('/pdf', async (req, res) => {
     const conRequisito = filas.filter(f => f._seccion === 'Con Requisito');
     const sinRequisito = filas.filter(f => f._seccion === 'Sin Requisito');
 
-    dibujarBandaSeccion(`CON REQUISITO (${conRequisito.length})`, '#DCE9DE', '#1F4A2C');
+    dibujarBandaSeccion(`CON REQUISITO (${conRequisito.length})`, '#D3F0EA', '#0B5D57');
     conRequisito.forEach((f, i) => {
       const valores = [i + 1, ...columnas.map(c => formatearValorExport(c.clave, f[c.clave]))];
       if (doc.y + alturaFila(valores) > doc.page.height - 40) {

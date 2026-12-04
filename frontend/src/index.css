@@ -2,18 +2,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Public+Sans:wght@400;500;600;700;800&display=swap');
 
 @theme {
-  --color-ink: #1B140E;
-  --color-night: #241A12;
-  --color-night-2: #2E2115;
+  --color-ink: #17202B;
+  --color-night: #1B2430;
+  --color-night-2: #2B3747;
   --color-ember: #B23A2E;
   --color-ember-light: #D65C43;
-  --color-gold: #C9932F;
-  --color-gold-light: #E7B85C;
-  --color-gold-pale: #F4E3BC;
-  --color-palm: #2F5D3A;
-  --color-palm-light: #4A8659;
-  --color-parchment: #FBF6EC;
-  --color-parchment-2: #F3EAD3;
+  --color-gold: #14A08C;
+  --color-gold-light: #2BB5A0;
+  --color-gold-pale: #D3F0EA;
+  --color-palm: #0F766E;
+  --color-palm-light: #14918A;
+  --color-parchment: #F1F4F7;
+  --color-parchment-2: #E3E9EF;
 
   --font-display: 'Fraunces', serif;
   --font-body: 'Public Sans', sans-serif;
@@ -48,8 +48,8 @@ h1, h2, h3, .font-display { font-family: var(--font-display); }
   animation: brillo 2.2s ease-in-out infinite;
 }
 @keyframes brillo {
-  0%, 100% { box-shadow: 0 0 0 rgba(201, 147, 47, 0); }
-  50% { box-shadow: 0 0 16px rgba(201, 147, 47, 0.35); }
+  0%, 100% { box-shadow: 0 0 0 rgba(20, 160, 140, 0); }
+  50% { box-shadow: 0 0 16px rgba(20, 160, 140, 0.35); }
 }
 
 .confeti-pieza {

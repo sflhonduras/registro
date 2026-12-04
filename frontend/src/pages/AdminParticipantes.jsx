@@ -23,9 +23,9 @@ function claseTab(activa, color = 'azul') {
 }
 // Botones de acción en filas de tabla: editar/ver = verde o neutro, eliminar = rojo.
 const btnVer = 'rounded-full border border-ink/20 px-3 py-1 text-xs font-semibold text-ink/70 hover:bg-ink/5';
-const btnEditar = 'rounded-full bg-[#007334] px-3 py-1 text-xs font-semibold text-white hover:bg-[#005c29]';
-const btnEliminar = 'rounded-full bg-ember px-3 py-1 text-xs font-semibold text-white hover:bg-ember-light';
-const btnVerde = 'rounded-full bg-[#007334] px-5 py-2 text-sm font-semibold text-white hover:bg-[#005c29]';
+const btnEditar = 'rounded-full border border-[#B6E0D8] bg-[#D3F0EA] px-3.5 py-1 text-xs font-semibold text-[#0F5F58] hover:bg-[#C2EAE2]';
+const btnEliminar = 'rounded-full border border-[#EFC9C3] bg-[#FBEAE7] px-3.5 py-1 text-xs font-semibold text-[#A3362B] hover:bg-[#F6D9D4]';
+const btnVerde = 'rounded-full bg-[#0F766E] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0B5D57]';
 const claseFiltro = 'rounded-lg border border-ink/15 bg-white px-3 py-2 text-sm';
 
 // Muestra siempre el tipo y el número: "DNI: …", "Pasaporte: …" o "Código interno: …".
@@ -115,7 +115,7 @@ function ModalEditar({ participante, onCerrar, onGuardado, soloLectura }) {
         {puedeVerPin && (
           <div className="mt-4 flex items-center justify-between rounded-lg border border-gold/30 bg-gold/5 px-4 py-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-gold">PIN de Autoconsulta</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-palm">PIN de Autoconsulta</p>
               <p className="mt-0.5 font-display text-lg font-bold tracking-[0.3em] text-ink">
                 {cargandoPin ? '····' : (pinVisible || '----')}
               </p>
@@ -123,7 +123,7 @@ function ModalEditar({ participante, onCerrar, onGuardado, soloLectura }) {
             </div>
             {!soloLectura && (
               <button type="button" onClick={regenerarPinParticipante} disabled={regenerandoPin}
-                className="shrink-0 rounded-full border border-gold/40 px-4 py-1.5 text-xs font-semibold text-gold hover:bg-gold/10 disabled:opacity-50">
+                className="shrink-0 rounded-full border border-gold/40 px-4 py-1.5 text-xs font-semibold text-palm hover:bg-gold/10 disabled:opacity-50">
                 {regenerandoPin ? 'Generando…' : '↻ Regenerar'}
               </button>
             )}
@@ -241,7 +241,7 @@ function ModalEditar({ participante, onCerrar, onGuardado, soloLectura }) {
                         onChange={e => { refCiclo.current = e.target.value; }}
                         className="w-16 rounded-lg border border-ink/15 px-2 py-1 text-sm disabled:bg-ink/5"
                       />
-                      <span className={`text-xs ${cicloDesfasado ? 'text-gold' : 'text-ink/30'}`}>
+                      <span className={`text-xs ${cicloDesfasado ? 'text-palm' : 'text-ink/30'}`}>
                         (en vivo: #{insc.ciclo_actual}{cicloDesfasado ? ' · histórico' : ' · activo'})
                       </span>
                     </span>
@@ -276,7 +276,7 @@ function ModalEditar({ participante, onCerrar, onGuardado, soloLectura }) {
                         Guardar graduación
                       </button>
                     )}
-                    {guardandoGraduacion === insc.orden && <span className="text-xs text-gold">Guardando…</span>}
+                    {guardandoGraduacion === insc.orden && <span className="text-xs text-palm">Guardando…</span>}
                   </span>
                 </div>
                 );
@@ -443,7 +443,7 @@ export default function AdminParticipantes() {
     setCargando(true);
     if (pestana === 'actual') {
       if (!eventoActual) { setCargando(false); return; }
-      api.get('/admin/participantes', { params: { buscar, pagina, evento: eventoActual.orden, solo_ciclo_actual: true, tipo_participante: filtroTipo || undefined, departamento: filtroDepto || undefined } })
+      api.get('/admin/participantes', { params: { buscar, pagina, evento: eventoActual.orden, solo_ciclo_actual: true } })
         .then(r => setResultado(r.data))
         .finally(() => setCargando(false));
     } else {
@@ -606,14 +606,22 @@ function imprimirEtiqueta(nombreCompleto) {
 
   return (
     <div>
-      <div>
-        <h1 className="font-display text-2xl font-bold text-ink">Participantes</h1>
-        <p className="text-sm text-ink/50">
-          {pestana === 'cumple' ? 'Quién cumple años durante el evento actual'
-            : pestana === 'actual' && eventoActual
-            ? `Inscritos en "${eventoActual.nombre}" (ciclo en curso)`
-            : `${resultado.total} registros en la base de datos`}
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="font-display text-2xl font-bold text-ink">Participantes</h1>
+          <p className="text-sm text-ink/50">
+            {pestana === 'cumple' ? 'Quién cumple años durante el evento actual'
+              : pestana === 'actual' && eventoActual
+              ? `Inscritos en "${eventoActual.nombre}" (ciclo en curso)`
+              : `${resultado.total} registros en la base de datos`}
+          </p>
+        </div>
+        {eventoParaColumna && pestana !== 'cumple' && (
+          <label className="flex items-center gap-2 whitespace-nowrap pt-1 text-sm font-medium text-ink/70">
+            <input type="checkbox" checked={imprimirEtiquetaActivo} onChange={e => cambiarImprimirEtiqueta(e.target.checked)} className="h-4 w-4 accent-gold" />
+            🖨️ Imprimir etiqueta
+          </label>
+        )}
       </div>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
@@ -621,6 +629,12 @@ function imprimirEtiqueta(nombreCompleto) {
           <button onClick={() => cambiarPestana('actual')} className={claseTab(pestana === 'actual', 'celeste')}>★ Inscribiéndose ahora</button>
           <button onClick={() => cambiarPestana('todos')} className={claseTab(pestana === 'todos', 'azul')}>Todos los participantes</button>
           <button onClick={() => cambiarPestana('cumple')} className={claseTab(pestana === 'cumple', 'oro')}>🎂 Cumpleañeros</button>
+          {puedeMarcarPresencial && (
+            <button type="button" onClick={() => setMostrarEscaner(true)}
+              className="rounded-full bg-gold px-4 py-2 text-sm font-semibold text-night shadow-sm transition hover:bg-gold-light">
+              📷 Escanear QR
+            </button>
+          )}
         </div>
         <div className="flex flex-wrap gap-2">
           {!soloLectura && (
@@ -655,6 +669,7 @@ function imprimirEtiqueta(nombreCompleto) {
                 Limpiar
               </button>
             </form>
+            {pestana === 'todos' && (
             <div className="flex flex-wrap items-center gap-2">
               <select value={filtroTipo} onChange={e => { setFiltroTipo(e.target.value); setPagina(1); }} className={claseFiltro}>
                 <option value="">Todos los tipos</option>
@@ -666,25 +681,12 @@ function imprimirEtiqueta(nombreCompleto) {
                 <option value="">Todos los departamentos</option>
                 {DEPARTAMENTOS_HONDURAS.map(d => <option key={d} value={d}>{d}</option>)}
               </select>
-              {pestana === 'todos' && (
-                <select value={filtroEvento} onChange={e => { setFiltroEvento(e.target.value); setPagina(1); }} className={claseFiltro}>
-                  <option value="">Todos los niveles</option>
-                  {[1, 2, 3, 4].map(n => <option key={n} value={n}>Inscritos en Nivel {n}</option>)}
-                </select>
-              )}
-              {puedeMarcarPresencial && (
-                <button type="button" onClick={() => setMostrarEscaner(true)}
-                  className="rounded-full bg-gold px-4 py-2 text-sm font-semibold text-night shadow-sm transition hover:bg-gold-light">
-                  📷 Escanear QR
-                </button>
-              )}
-              {eventoParaColumna && (
-                <label className="flex items-center gap-1.5 whitespace-nowrap text-xs font-medium text-ink/60">
-                  <input type="checkbox" checked={imprimirEtiquetaActivo} onChange={e => cambiarImprimirEtiqueta(e.target.checked)} className="h-3.5 w-3.5 accent-gold" />
-                  🖨️ Imprimir etiqueta
-                </label>
-              )}
+              <select value={filtroEvento} onChange={e => { setFiltroEvento(e.target.value); setPagina(1); }} className={claseFiltro}>
+                <option value="">Todos los niveles</option>
+                {[1, 2, 3, 4].map(n => <option key={n} value={n}>Inscritos en Nivel {n}</option>)}
+              </select>
             </div>
+            )}
           </div>
 
           {pestana === 'actual' && eventoActual && (
@@ -739,7 +741,7 @@ function imprimirEtiqueta(nombreCompleto) {
                 <td className="px-4 py-3 font-medium text-ink">
                   {p.nombre_completo}
                   {p.tipo_participante === 'menor' && (
-                    <span className="ml-2 rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-semibold uppercase text-gold">Menor</span>
+                    <span className="ml-2 rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-semibold uppercase text-palm">Menor</span>
                   )}
                   {p.tipo_participante === 'extranjero' && (
                     <span className="ml-2 rounded-full bg-palm/15 px-2 py-0.5 text-[10px] font-semibold uppercase text-palm">🌎 Extranjero</span>
@@ -772,10 +774,12 @@ function imprimirEtiqueta(nombreCompleto) {
                   </td>
                 )}
                 <td className="px-4 py-3 text-center">
-                  <button onClick={() => abrirDetalle(p)} className={soloLectura ? btnVer : btnEditar}>{soloLectura ? 'Ver detalle' : 'Editar'}</button>
-                  {!soloLectura && (
-                    <button onClick={() => eliminar(p)} className={`ml-2 ${btnEliminar}`}>Eliminar</button>
-                  )}
+                  <div className="flex flex-col items-center gap-1.5">
+                    <button onClick={() => abrirDetalle(p)} className={soloLectura ? btnVer : btnEditar}>{soloLectura ? 'Ver detalle' : 'Editar'}</button>
+                    {!soloLectura && (
+                      <button onClick={() => eliminar(p)} className={btnEliminar}>Eliminar</button>
+                    )}
+                  </div>
                 </td>
               </tr>
             ))}

@@ -51,7 +51,7 @@ function TarjetaTransporte({ t, servidores, tipos, soloLectura, onGuardar, onEli
             </span>
             {!soloLectura && (
               <>
-                <button onClick={() => setEditando(true)} className="text-xs text-gold hover:underline">Editar</button>
+                <button onClick={() => setEditando(true)} className="text-xs text-palm hover:underline">Editar</button>
                 <button onClick={() => onEliminar(t.id)} className="text-xs text-ember/70 hover:text-ember hover:underline">Eliminar</button>
               </>
             )}

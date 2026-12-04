@@ -245,8 +245,8 @@ export default function AdminReportes() {
       : alcance === 'desercion'
         ? `Reporte de Deserción SFL ${NIVEL_ROMANO[nivel]}`
         : (nivel !== 'todos' ? `Reporte SFL Nivel ${NIVEL_ROMANO[nivel] || nivel}${resultado?.incluyeSinRequisitos ? ' (Con y Sin Requisitos)' : ''}` : 'Reporte de Participantes');
-  const colorEncabezadoImpresion = alcance === 'desercion' ? '#B23A2E' : '#241A12';
-  const colorBandaImpresion = alcance === 'desercion' ? '#F3DAD6' : '#F1E6CC';
+  const colorEncabezadoImpresion = alcance === 'desercion' ? '#B23A2E' : '#1B2430';
+  const colorBandaImpresion = alcance === 'desercion' ? '#F3DAD6' : '#E6ECF2';
 
   const imprimir = () => {
     if (!resultado) return;
@@ -259,11 +259,11 @@ export default function AdminReportes() {
       const sinRequisito = resultado.filas.filter(f => f._seccion === 'Sin Requisito');
       const colspan = resultado.columnas.length + 1;
       cuerpoTabla = `
-        <tr><td colspan="${colspan}" style="background:#DCE9DE;color:#1F4A2C;font-weight:bold;">CON REQUISITO (${conRequisito.length})</td></tr>
+        <tr><td colspan="${colspan}" style="background:#D3F0EA;color:#1F4A2C;font-weight:bold;">CON REQUISITO (${conRequisito.length})</td></tr>
         ${conRequisito.map(filaHtml).join('')}
         <tr><td colspan="${colspan}" style="background:#F3DAD6;color:#B23A2E;font-weight:bold;">SIN REQUISITO (${sinRequisito.length})</td></tr>
         ${sinRequisito.map(filaHtml).join('')}
-        <tr><td colspan="${colspan}" style="background:#241A12;color:#FBF6EC;font-weight:bold;">TOTAL GENERAL: ${resultado.filas.length} (${conRequisito.length} con requisito + ${sinRequisito.length} sin requisito)</td></tr>`;
+        <tr><td colspan="${colspan}" style="background:#1B2430;color:#F1F4F7;font-weight:bold;">TOTAL GENERAL: ${resultado.filas.length} (${conRequisito.length} con requisito + ${sinRequisito.length} sin requisito)</td></tr>`;
     } else {
       cuerpoTabla = resultado.filas.map(filaHtml).join('');
     }
@@ -432,12 +432,12 @@ export default function AdminReportes() {
                 </span>
               )}
               {nivel === 'repeticiones' && (
-                <span className="mr-2 rounded-full bg-gold/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gold">
+                <span className="mr-2 rounded-full bg-gold/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-palm">
                   🏅 Repeticiones — Medallas
                 </span>
               )}
               {nivel === 'sin_requisitos' && (
-                <span className="mr-2 rounded-full bg-gold/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gold">
+                <span className="mr-2 rounded-full bg-gold/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-palm">
                   📋 Participantes Sin Requisitos
                 </span>
               )}

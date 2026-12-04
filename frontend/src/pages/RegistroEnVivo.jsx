@@ -8,7 +8,7 @@ const IZQUIERDA = ['Atlántida', 'Choluteca', 'Colón', 'Comayagua', 'Copán', '
 const DERECHA = ['Intibucá', 'Islas de la Bahía', 'La Paz', 'Lempira', 'Ocotepeque', 'Olancho', 'Santa Bárbara', 'Valle', 'Yoro'];
 
 function colorPara(total, maxTotal) {
-  if (!total) return '#EDE6D3';
+  if (!total) return '#E3E9EF';
   const intensidad = total / maxTotal;
   const r1 = 231, g1 = 184, b1 = 92, r2 = 178, g2 = 58, b2 = 46;
   return `rgb(${Math.round(r1 + (r2 - r1) * intensidad)},${Math.round(g1 + (g2 - g1) * intensidad)},${Math.round(b1 + (b2 - b1) * intensidad)})`;
@@ -19,7 +19,7 @@ function TarjetaDepartamento({ info }) {
     <div className="rounded-lg border border-ink/10 bg-white">
       <div className="flex items-center justify-between px-3 py-2">
         <span className="text-xs font-medium text-ink">{info.etiqueta}</span>
-        <span className="text-xs font-bold text-gold">{info.total}</span>
+        <span className="text-xs font-bold text-palm">{info.total}</span>
       </div>
       <div className="border-t border-ink/10 px-3 py-2">
         <p className="mb-1.5 text-[10px] text-ink/40">{info.porcentaje}% del total</p>
@@ -107,10 +107,10 @@ export default function RegistroEnVivo() {
 
           <div className="relative overflow-hidden rounded-2xl border border-ink/10 bg-white p-3">
             <div className="absolute inset-x-0 top-0 flex h-1.5">
-              <div className="flex-1 bg-[#C9932F]" />
-              <div className="flex-1 bg-[#9A6136]" />
+              <div className="flex-1 bg-[#14A08C]" />
+              <div className="flex-1 bg-[#0F766E]" />
               <div className="flex-1 bg-[#F59D24]" />
-              <div className="flex-1 bg-[#2F5D3A]" />
+              <div className="flex-1 bg-[#0F766E]" />
             </div>
             <span className="absolute right-3 top-4 inline-flex items-center gap-1.5 rounded-full bg-ember/10 px-3 py-1 text-[10px] font-semibold text-ember">
               <span className="h-1.5 w-1.5 rounded-full bg-ember" />
@@ -130,7 +130,7 @@ export default function RegistroEnVivo() {
                 const info = porNombre[nombre];
                 return (
                   <path key={nombre} d={geo.path} fill={colorPara(info?.total || 0, maxTotal)}
-                    stroke="#FBF6EC" strokeWidth={1.5}
+                    stroke="#F1F4F7" strokeWidth={1.5}
                     className="cursor-pointer"
                     onMouseEnter={() => setHover({ nombre, x: geo.centroid[0], y: geo.centroid[1] })}
                     onMouseLeave={() => setHover(null)}
@@ -148,7 +148,7 @@ export default function RegistroEnVivo() {
                 return (
                   <text key={nombre + '-label'} x={geo.centroid[0]} y={geo.centroid[1]}
                     textAnchor="middle" dominantBaseline="middle" fontSize="13" fontWeight="700"
-                    fill={info.total / maxTotal > 0.4 ? '#FBF6EC' : '#1B140E'} className="pointer-events-none">
+                    fill={info.total / maxTotal > 0.4 ? '#F1F4F7' : '#17202B'} className="pointer-events-none">
                     {info.total}
                   </text>
                 );

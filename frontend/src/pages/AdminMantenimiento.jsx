@@ -223,7 +223,7 @@ export default function AdminMantenimiento() {
         <div className="mt-4 flex items-center gap-3">
           <input ref={inputArchivoRef} type="file" accept=".json" onChange={elegirArchivoRestaurar} className="hidden" />
           <button type="button" onClick={() => inputArchivoRef.current?.click()}
-            className="rounded-full border border-gold/40 bg-gold/10 px-4 py-2 text-sm font-semibold text-gold hover:bg-gold/20">
+            className="rounded-full border border-gold/40 bg-gold/10 px-4 py-2 text-sm font-semibold text-palm hover:bg-gold/20">
             📂 Elegir archivo .json
           </button>
           {archivoRestaurar && <span className="text-sm text-ink/60">{archivoRestaurar}</span>}
@@ -325,7 +325,7 @@ export default function AdminMantenimiento() {
                     {item.eliminado_por_nombre && <span className="block text-xs text-ink/40">por {item.eliminado_por_nombre}</span>}
                   </td>
                   <td className="px-4 py-2.5 text-right">
-                    <button onClick={() => restaurar(item)} disabled={accionandoId === item.id} className="text-gold hover:underline disabled:opacity-50">
+                    <button onClick={() => restaurar(item)} disabled={accionandoId === item.id} className="text-palm hover:underline disabled:opacity-50">
                       Restaurar
                     </button>
                     <button onClick={() => purgar(item)} disabled={accionandoId === item.id} className="ml-3 text-ember hover:underline disabled:opacity-50">

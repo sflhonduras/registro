@@ -17,7 +17,7 @@ export default function HondurasMapa({ datos, onDepartamentoClick, sufijo = '' }
     const clon = svgEl.cloneNode(true);
     clon.setAttribute('width', vbWidth);
     clon.setAttribute('height', vbHeight);
-    clon.style.background = '#FBF6EC'; // fondo parchment, para que no quede transparente
+    clon.style.background = '#F1F4F7'; // fondo parchment, para que no quede transparente
 
     const svgTexto = new XMLSerializer().serializeToString(clon);
     const svgBlob = new Blob([svgTexto], { type: 'image/svg+xml;charset=utf-8' });
@@ -29,7 +29,7 @@ export default function HondurasMapa({ datos, onDepartamentoClick, sufijo = '' }
       canvas.width = vbWidth * escala;
       canvas.height = vbHeight * escala;
       const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#FBF6EC';
+      ctx.fillStyle = '#F1F4F7';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       URL.revokeObjectURL(urlSvg);
@@ -52,7 +52,7 @@ export default function HondurasMapa({ datos, onDepartamentoClick, sufijo = '' }
   const totalGeneral = useMemo(() => datos.reduce((s, d) => s + d.total, 0), [datos]);
 
   const colorPara = (total) => {
-    if (!total) return '#EDE6D3'; // sin datos: tono neutro claro
+    if (!total) return '#E3E9EF'; // sin datos: tono neutro claro
     const intensidad = total / maxTotal;
     const r1 = 231, g1 = 184, b1 = 92;   // gold-light
     const r2 = 178, g2 = 58, b2 = 46;    // ember
@@ -74,7 +74,7 @@ export default function HondurasMapa({ datos, onDepartamentoClick, sufijo = '' }
               key={nombre}
               d={geo.path}
               fill={colorPara(info.total)}
-              stroke="#FBF6EC"
+              stroke="#F1F4F7"
               strokeWidth={1.5}
               className="cursor-pointer transition-opacity hover:opacity-80"
               onMouseEnter={() => setHover({ ...info, x: geo.centroid[0], y: geo.centroid[1] })}
@@ -95,7 +95,7 @@ export default function HondurasMapa({ datos, onDepartamentoClick, sufijo = '' }
               dominantBaseline="middle"
               fontSize="13"
               fontWeight="700"
-              fill={info.total / maxTotal > 0.4 ? '#FBF6EC' : '#1B140E'}
+              fill={info.total / maxTotal > 0.4 ? '#F1F4F7' : '#17202B'}
               className="pointer-events-none"
             >
               {info.total}{sufijo}

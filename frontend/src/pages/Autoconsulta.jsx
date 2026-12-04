@@ -63,7 +63,7 @@ export default function Autoconsulta() {
     return (
       <div className="mx-auto max-w-md px-5 py-24">
         <BotonVolver />
-        <p className="text-center text-sm font-semibold uppercase tracking-widest text-gold">Portal de autoconsulta</p>
+        <p className="text-center text-sm font-semibold uppercase tracking-widest text-palm">Portal de autoconsulta</p>
         <h1 className="mt-1 text-center font-display text-3xl font-bold text-ink">Consulta tu información</h1>
         <p className="mt-2 text-center text-ink/60">Ingresa tu número de identidad y tu PIN personal para ver tu estatus, tus medallas y tu código QR.</p>
 
@@ -99,7 +99,7 @@ export default function Autoconsulta() {
   if (estado && estado.debe_cambiar_pin) {
     return (
       <div className="mx-auto max-w-md px-5 py-24">
-        <p className="text-center text-sm font-semibold uppercase tracking-widest text-gold">Portal de autoconsulta</p>
+        <p className="text-center text-sm font-semibold uppercase tracking-widest text-palm">Portal de autoconsulta</p>
         <h1 className="mt-1 text-center font-display text-3xl font-bold text-ink">Elige tu propio PIN</h1>
         <p className="mt-2 text-center text-ink/60">
           Por seguridad, antes de continuar debes cambiar el PIN por uno que solo tú conozcas.
@@ -134,7 +134,7 @@ export default function Autoconsulta() {
   return (
     <div className="mx-auto max-w-lg px-5 py-24">
       <BotonVolver />
-      <p className="text-center text-sm font-semibold uppercase tracking-widest text-gold">Portal de autoconsulta</p>
+      <p className="text-center text-sm font-semibold uppercase tracking-widest text-palm">Portal de autoconsulta</p>
       <h1 className="mt-1 text-center font-display text-3xl font-bold text-ink">Hola, {estado.nombre_completo.split(' ')[0]}</h1>
 
       <div className="mt-6 rounded-2xl border border-ink/10 bg-white p-6 text-center shadow-sm">
@@ -171,7 +171,7 @@ export default function Autoconsulta() {
           <p className="mb-3 text-center text-xs font-semibold uppercase tracking-wide text-ink/50">Tus medallas</p>
           <div className="flex flex-wrap justify-center gap-2">
             {estado.medallas.map((m, i) => (
-              <span key={i} className="rounded-full bg-gold/10 px-3 py-1.5 text-sm font-semibold text-gold">
+              <span key={i} className="rounded-full bg-gold/10 px-3 py-1.5 text-sm font-semibold text-palm">
                 {EMOJI_MEDALLA[m.tipo] || '🏅'} {m.tipo}{m.cantidad > 1 ? ` ×${m.cantidad}` : ''}
               </span>
             ))}

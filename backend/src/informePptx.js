@@ -6,14 +6,14 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const LOGO_PATH = path.join(__dirname, '../assets/logo_informe.png');
 
 // Mismos colores institucionales de FIHNEC usados en el resto del sistema (branding).
-const NEGRO = '0D0805';
-const DORADO = 'FDC41F';
-const CAFE = '9A6136';
-const NARANJA = 'F59D24';
-const VERDE = '007334';
-const CREMA = 'E9CFAE';
+const NEGRO = '10161E';
+const DORADO = '2BB5A0';
+const CAFE = '14A08C';
+const NARANJA = '14918A';
+const VERDE = '0F766E';
+const CREMA = 'D3F0EA';
 const BLANCO = 'FFFFFF';
-const GRIS_TEXTO = 'C9C0B8';
+const GRIS_TEXTO = 'B8C4D0';
 
 function fondoBase(slide, W, H, conLogoGrande) {
   slide.background = { color: NEGRO };
@@ -49,7 +49,7 @@ function graficaBarras(pres, slide, datos, opts) {
     showValue: true, dataLabelColor: BLANCO, dataLabelFontSize: 10, dataLabelPosition: 'outEnd',
     catAxisLabelColor: CREMA, catAxisLabelFontSize: 11,
     valAxisLabelColor: GRIS_TEXTO, valAxisLabelFontSize: 10,
-    valGridLine: { color: '3A2E24', size: 1 },
+    valGridLine: { color: '2B3747', size: 1 },
     catGridLine: { style: 'none' },
     plotArea: { fill: { color: NEGRO } },
     chartArea: { fill: { color: NEGRO } }
@@ -103,7 +103,7 @@ export async function generarInformePptx(datos) {
   const kpiW = 2.85, gap = 0.28, startX = (W - (kpiW * 4 + gap * 3)) / 2;
   kpis.forEach((k, i) => {
     const x = startX + i * (kpiW + gap);
-    s.addShape('roundRect', { x, y: 1.9, w: kpiW, h: 2.0, rectRadius: 0.08, fill: { color: '1C1410' }, line: { color: '3A2E24', width: 1 } });
+    s.addShape('roundRect', { x, y: 1.9, w: kpiW, h: 2.0, rectRadius: 0.08, fill: { color: '1B2430' }, line: { color: '2B3747', width: 1 } });
     s.addText(k.valor, { x, y: 2.15, w: kpiW, h: 1.05, align: 'center', fontFace: 'Calibri', fontSize: 40, bold: true, color: k.color, margin: 0 });
     s.addText(k.etiqueta.toUpperCase(), { x, y: 3.35, w: kpiW, h: 0.4, align: 'center', fontFace: 'Calibri', fontSize: 12, color: GRIS_TEXTO, charSpacing: 1.5, margin: 0 });
   });

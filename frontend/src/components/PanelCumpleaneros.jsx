@@ -70,7 +70,7 @@ export default function PanelCumpleaneros({ eventoActual }) {
             {generando === 'descargar' ? 'Generando…' : '⬇ Descargar PDF'}
           </button>
           <button type="button" disabled={total === 0 || generando !== ''} onClick={() => pdf('imprimir')}
-            className="rounded-full border border-gold/40 px-4 py-2 text-sm font-semibold text-gold hover:bg-gold/10 disabled:opacity-50">
+            className="rounded-full border border-gold/40 px-4 py-2 text-sm font-semibold text-palm hover:bg-gold/10 disabled:opacity-50">
             {generando === 'imprimir' ? 'Abriendo…' : '🖨 Imprimir'}
           </button>
         </div>
@@ -90,7 +90,7 @@ export default function PanelCumpleaneros({ eventoActual }) {
               <li key={c.participante_id} className="flex flex-wrap items-center gap-x-4 gap-y-0.5 px-3 py-2 text-sm">
                 <span className="font-medium text-ink">
                   {c.nombre_completo}
-                  {c.tipo_participante === 'menor' && <span className="ml-2 rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-semibold uppercase text-gold">Menor</span>}
+                  {c.tipo_participante === 'menor' && <span className="ml-2 rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-semibold uppercase text-palm">Menor</span>}
                 </span>
                 <span className="text-ink/60">Cumple {c.edad} años</span>
                 <span className="text-ink/50">{c.capitulo || '—'}</span>

@@ -22,6 +22,10 @@ function partes(valor) {
 // termina cambiando las fechas. Entrega "YYYY-MM-DD", o '' mientras la
 // fecha esté incompleta o no exista (ej. 31 de febrero).
 // Los años van del actual hacia atrás `aniosAtras` años.
+// Estilo único para todos los formularios: los tres campos van dentro de un recuadro dorado suave.
+const CLASE_SELECT = 'w-full rounded-lg border border-ink/20 bg-white px-3 py-2.5 text-sm font-medium text-ink shadow-sm transition focus:border-gold focus:outline-none focus:ring-4 focus:ring-gold/25';
+
+// eslint-disable-next-line no-unused-vars
 export default function SelectorFecha({ value, onChange, className = '', aniosAtras = 100 }) {
   const [sel, setSel] = useState(() => partes(value));
 
@@ -56,19 +60,19 @@ export default function SelectorFecha({ value, onChange, className = '', aniosAt
   const fechaInexistente = sel.dia && sel.mes && sel.anio && Number(sel.dia) > diasDelMes(Number(sel.mes), Number(sel.anio));
 
   return (
-    <div>
+    <div className="rounded-xl border border-gold/40 bg-gold/10 p-3">
       <div className="grid grid-cols-[1fr_1.6fr_1.2fr] gap-2">
-        <select aria-label="Día" value={sel.dia} onChange={(e) => cambiar('dia', e.target.value)} className={className}>
+        <select aria-label="Día" value={sel.dia} onChange={(e) => cambiar('dia', e.target.value)} className={CLASE_SELECT}>
           <option value="">Día</option>
           {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => (
             <option key={d} value={d} disabled={d > maxDias}>{d}</option>
           ))}
         </select>
-        <select aria-label="Mes" value={sel.mes} onChange={(e) => cambiar('mes', e.target.value)} className={className}>
+        <select aria-label="Mes" value={sel.mes} onChange={(e) => cambiar('mes', e.target.value)} className={CLASE_SELECT}>
           <option value="">Mes</option>
           {MESES.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
         </select>
-        <select aria-label="Año" value={sel.anio} onChange={(e) => cambiar('anio', e.target.value)} className={className}>
+        <select aria-label="Año" value={sel.anio} onChange={(e) => cambiar('anio', e.target.value)} className={CLASE_SELECT}>
           <option value="">Año</option>
           {anios.map((a) => <option key={a} value={a}>{a}</option>)}
         </select>

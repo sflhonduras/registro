@@ -173,7 +173,7 @@ function ModalEditarServidor({ servidor, onCerrar, onGuardado }) {
           <button onClick={onCerrar} className="text-ink/40 hover:text-ink">✕</button>
         </div>
 
-        <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-gold">Datos Generales</p>
+        <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-palm">Datos Generales</p>
         <div className="mt-3 grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2 flex items-center gap-4">
             {form.foto ? (
@@ -184,7 +184,7 @@ function ModalEditarServidor({ servidor, onCerrar, onGuardado }) {
             <div className="text-sm">
               <input ref={inputFotoRef} type="file" accept="image/*" onChange={subirFoto} className="hidden" />
               <button type="button" onClick={() => inputFotoRef.current?.click()}
-                className="rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-semibold text-gold hover:bg-gold/20">
+                className="rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-semibold text-palm hover:bg-gold/20">
                 {form.foto ? '📷 Cambiar foto' : '📷 Subir foto'}
               </button>
               <p className="mt-1 text-[11px] text-ink/40">
@@ -197,14 +197,14 @@ function ModalEditarServidor({ servidor, onCerrar, onGuardado }) {
           {form.id && puedeVerPin && (
             <div className="sm:col-span-2 flex items-center justify-between rounded-lg border border-gold/30 bg-gold/5 px-4 py-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-gold">PIN del Portal del Servidor</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-palm">PIN del Portal del Servidor</p>
                 <p className="mt-0.5 font-display text-lg font-bold tracking-[0.3em] text-ink">
                   {cargandoPin ? '····' : (pinVisible || '----')}
                 </p>
                 <p className="text-[11px] text-ink/40">Compártelo con él para que entre a sflhonduras.com/servidores/portal con su DNI.</p>
               </div>
               <button type="button" onClick={regenerarPin} disabled={regenerandoPin}
-                className="shrink-0 rounded-full border border-gold/40 px-4 py-1.5 text-xs font-semibold text-gold hover:bg-gold/10 disabled:opacity-50">
+                className="shrink-0 rounded-full border border-gold/40 px-4 py-1.5 text-xs font-semibold text-palm hover:bg-gold/10 disabled:opacity-50">
                 {regenerandoPin ? 'Generando…' : '↻ Regenerar'}
               </button>
             </div>
@@ -226,7 +226,7 @@ function ModalEditarServidor({ servidor, onCerrar, onGuardado }) {
           <div className="sm:col-span-2">{campo('email', 'E-mail', 'email')}</div>
         </div>
 
-        <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-gold">Datos Organizacionales</p>
+        <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-palm">Datos Organizacionales</p>
         <div className="mt-3 grid gap-4 sm:grid-cols-2">
           {campo('capitulo', 'Capítulo')}
           {selectSimple('zona', 'Zona', zonasDeDepartamento(form.departamento, form.zona))}
@@ -253,7 +253,7 @@ function ModalEditarServidor({ servidor, onCerrar, onGuardado }) {
           {multiSelect('cargos_desempenados', 'Cargos desempeñados (histórico)', CARGOS_FIHNEC)}
         </div>
 
-        <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-gold">Testimonio y Formación</p>
+        <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-palm">Testimonio y Formación</p>
         <div className="mt-3 grid gap-4 sm:grid-cols-2">
           {checkboxUnico('tipo_testimonio', 'Tipo de testimonio', TIPOS_TESTIMONIO)}
           {multiSelect('formacion_oficial', 'Formación oficial', FORMACION_OFICIAL)}
@@ -425,16 +425,16 @@ export default function AdminServidores() {
       <html><head><title>Servidores</title>
       <style>
         @page { size: letter landscape; margin: 18mm 12mm; }
-        body { font-family: Arial, Helvetica, sans-serif; color: #2B2118; margin: 0; }
-        .banda { background: #241A12; padding: 14px 20px; }
-        .linea-oro { height: 3px; background: #C9932F; }
-        .marca { color: #FBF6EC; font-size: 10px; letter-spacing: 2px; margin: 0; }
-        h1 { color: #C9932F; font-family: Georgia, 'Times New Roman', serif; font-size: 20px; margin: 4px 0 0; }
+        body { font-family: Arial, Helvetica, sans-serif; color: #17202B; margin: 0; }
+        .banda { background: #1B2430; padding: 14px 20px; }
+        .linea-oro { height: 3px; background: #14A08C; }
+        .marca { color: #F1F4F7; font-size: 10px; letter-spacing: 2px; margin: 0; }
+        h1 { color: #14A08C; font-family: Georgia, 'Times New Roman', serif; font-size: 20px; margin: 4px 0 0; }
         .contenido { padding: 16px 20px; }
         table { width: 100%; border-collapse: collapse; }
-        th, td { border-bottom: 1px solid #D8CBAE; padding: 6px 8px; font-size: 10.5px; text-align: left; vertical-align: top; }
-        th { background: #F1E6CC; color: #241A12; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
-        tr:nth-child(even) td { background: #FBF6EC; }
+        th, td { border-bottom: 1px solid #C9D2DC; padding: 6px 8px; font-size: 10.5px; text-align: left; vertical-align: top; }
+        th { background: #E6ECF2; color: #1B2430; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+        tr:nth-child(even) td { background: #F1F4F7; }
       </style></head>
       <body>
         <div class="banda">
@@ -535,7 +535,7 @@ export default function AdminServidores() {
                           !s.participara_evento
                             ? 'bg-ink/5 text-ink/15 cursor-not-allowed'
                             : s.dias_asistencia?.[clave]
-                              ? 'bg-gold/20 text-gold hover:bg-gold/30 cursor-pointer'
+                              ? 'bg-gold/20 text-palm hover:bg-gold/30 cursor-pointer'
                               : 'bg-ink/5 text-ink/30 hover:bg-ink/10 cursor-pointer'
                         } disabled:opacity-50`}>
                         {letra}
@@ -548,7 +548,7 @@ export default function AdminServidores() {
                 </td>
                 <td className="px-4 py-2.5 text-center">
                   <button onClick={() => descargarFicha(s)} className="text-palm hover:underline">Ficha</button>
-                  <button onClick={() => setSeleccionado(s)} className="ml-3 text-gold hover:underline">{soloLectura ? 'Ver' : 'Editar'}</button>
+                  <button onClick={() => setSeleccionado(s)} className="ml-3 text-palm hover:underline">{soloLectura ? 'Ver' : 'Editar'}</button>
                   {!soloLectura && <button onClick={() => eliminar(s)} className="ml-3 text-ember hover:underline">Eliminar</button>}
                 </td>
               </tr>

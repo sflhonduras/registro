@@ -224,13 +224,13 @@ router.delete('/permisos/:usuarioAdminId', requireModulo('inventario', 'edicion'
 
 /* ------------------------------ EXPORTACIÓN ------------------------------ */
 
-const NIGHT = '#241A12';
-const GOLD = '#C9932F';
-const BANNER_BG = '#F1E6CC';
-const PARCHMENT = '#FBF6EC';
-const INK = '#2B2118';
-const INK_SOFT = '#6B5F52';
-const LINEA = '#D8CBAE';
+const NIGHT = '#1B2430';
+const GOLD = '#14A08C';
+const BANNER_BG = '#D3F0EA';
+const PARCHMENT = '#F1F4F7';
+const INK = '#17202B';
+const INK_SOFT = '#5B6776';
+const LINEA = '#D5DEE7';
 
 function textoCantidad(item) {
   if (item.tipo_medida === 'estado') return item.estado_actual === 'listo' ? 'Listo' : 'Pendiente';
@@ -348,7 +348,7 @@ router.get('/pdf', async (req, res) => {
   function encabezado(titulo) {
     doc.rect(0, 0, ANCHO, 70).fill(NIGHT);
     doc.fillColor(GOLD).font('Times-Bold').fontSize(17).text('FIHNEC · Seminario para la Formación de Líderes', MARGEN, 20);
-    doc.fillColor('#FBF6EC').font('Helvetica').fontSize(10.5).text(titulo, MARGEN, 44);
+    doc.fillColor('#F1F4F7').font('Helvetica').fontSize(10.5).text(titulo, MARGEN, 44);
     doc.y = 90;
   }
 

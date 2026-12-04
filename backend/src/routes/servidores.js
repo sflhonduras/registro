@@ -326,13 +326,13 @@ router.post('/reiniciar-participacion', requireModulo('servidores', 'edicion'), 
 });
 
 // ---------- Colores de marca (mismos de la web) ----------
-const NIGHT = '#241A12';
-const GOLD = '#C9932F';
-const BANNER_BG = '#F1E6CC';
-const PARCHMENT = '#FBF6EC';
-const INK = '#2B2118';
-const INK_SOFT = '#6B5F52';
-const LINEA = '#D8CBAE';
+const NIGHT = '#1B2430';
+const GOLD = '#14A08C';
+const BANNER_BG = '#D3F0EA';
+const PARCHMENT = '#F1F4F7';
+const INK = '#17202B';
+const INK_SOFT = '#5B6776';
+const LINEA = '#D5DEE7';
 
 const TIPOS_TESTIMONIO_LISTA = ['No comparte', 'Personal', 'Familiar', 'Matrimonio', 'Internacional', 'Otro'];
 const FORMACION_OFICIAL_LISTA = ['Escuela de la Visión', 'LGMFT', 'SAEL', 'SFL I', 'SFL II', 'SFL III', 'SFL IV', 'SEMAT', 'SEPREL'];
@@ -404,12 +404,12 @@ router.get('/:id/ficha', async (req, res) => {
       doc.image(buffer, xFoto, y, { width: FOTO_ANCHO, height: FOTO_ALTO, fit: [FOTO_ANCHO, FOTO_ALTO] });
       doc.rect(xFoto, y, FOTO_ANCHO, FOTO_ALTO).lineWidth(1.2).strokeColor(NIGHT).stroke();
     } catch {
-      doc.rect(xFoto, y, FOTO_ANCHO, FOTO_ALTO).fill('#F3ECDD');
+      doc.rect(xFoto, y, FOTO_ANCHO, FOTO_ALTO).fill('#E3E9EF');
       doc.rect(xFoto, y, FOTO_ANCHO, FOTO_ALTO).lineWidth(1.2).strokeColor(NIGHT).stroke();
     }
   } else {
     const iniciales = (s.nombre_completo || '?').split(' ').filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase();
-    doc.rect(xFoto, y, FOTO_ANCHO, FOTO_ALTO).fill('#F3ECDD');
+    doc.rect(xFoto, y, FOTO_ANCHO, FOTO_ALTO).fill('#E3E9EF');
     doc.fillColor(GOLD).font('Times-Bold').fontSize(34).text(iniciales, xFoto, y + FOTO_ALTO / 2 - 20, { width: FOTO_ANCHO, align: 'center' });
     doc.rect(xFoto, y, FOTO_ANCHO, FOTO_ALTO).lineWidth(1.2).strokeColor(NIGHT).stroke();
   }

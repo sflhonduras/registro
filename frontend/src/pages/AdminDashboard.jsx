@@ -7,10 +7,11 @@ import {
 import api from '../api';
 import { numeroARomano } from '../romano';
 import HondurasMapa from '../components/HondurasMapa';
+import TarjetaInformeAnual from '../components/TarjetaInformeAnual';
 
-const COLORES = ['#C9932F', '#B23A2E', '#2F5D3A', '#8A6A3C', '#6B7280'];
+const COLORES = ['#14A08C', '#B23A2E', '#0F766E', '#0F766E', '#6B7280'];
 
-function Tarjeta({ titulo, valor, nota, desercion, onClick, color = '#9A6136' }) {
+function Tarjeta({ titulo, valor, nota, desercion, onClick, color = '#0F766E' }) {
   return (
     <button
       onClick={onClick}
@@ -33,9 +34,9 @@ function Tarjeta({ titulo, valor, nota, desercion, onClick, color = '#9A6136' })
 
 const MAX_BARRAS_PROMOCION = 10;
 
-const claseBotonDorado = 'inline-flex min-h-[30px] w-[76px] items-center justify-center rounded-full bg-[#E7B85C] px-3 text-[13px] font-bold text-[#241A12] transition hover:bg-[#F0C770]';
-const claseBotonClaro = 'inline-flex min-h-[30px] w-[76px] items-center justify-center rounded-full border border-[#FBF6EC]/40 px-3 text-[13px] font-semibold text-[#FBF6EC] transition hover:bg-white/10';
-const claseEtiquetaFranja = 'text-[11px] font-semibold uppercase tracking-[0.08em] text-[#FBF6EC]/70';
+const claseBotonDorado = 'inline-flex min-h-[30px] w-[76px] items-center justify-center rounded-full bg-[#2BB5A0] px-3 text-[13px] font-bold text-[#1B2430] transition hover:bg-[#5FD0BE]';
+const claseBotonClaro = 'inline-flex min-h-[30px] w-[76px] items-center justify-center rounded-full border border-[#F1F4F7]/40 px-3 text-[13px] font-semibold text-[#F1F4F7] transition hover:bg-white/10';
+const claseEtiquetaFranja = 'text-[11px] font-semibold uppercase tracking-[0.08em] text-[#F1F4F7]/70';
 
 function etiquetaPromocion(p) {
   return /^\d+$/.test(String(p)) ? numeroARomano(parseInt(p, 10)) : String(p);
@@ -128,10 +129,10 @@ export default function AdminDashboard() {
       </div>
 
       {hayFranja && (
-        <div className="flex flex-wrap overflow-hidden rounded-2xl bg-[#241A12] text-[#FBF6EC] md:flex-nowrap">
+        <div className="flex flex-wrap overflow-hidden rounded-2xl bg-[#1B2430] text-[#F1F4F7] md:flex-nowrap">
           {datos.promocion_actual && (
-            <div className="flex min-w-[170px] flex-1 basis-0 md:min-w-0 items-center gap-3.5 border-[#FBF6EC]/15 px-3.5 py-4 lg:border-r">
-              <span className="font-display text-4xl font-bold leading-none text-[#E7B85C]">{numeroARomano(datos.promocion_actual)}</span>
+            <div className="flex min-w-[170px] flex-1 basis-0 md:min-w-0 items-center gap-3.5 border-[#F1F4F7]/15 px-3.5 py-4 lg:border-r">
+              <span className="font-display text-4xl font-bold leading-none text-[#2BB5A0]">{numeroARomano(datos.promocion_actual)}</span>
               <div>
                 <p className={claseEtiquetaFranja}>Promoción actual</p>
                 <p className="mt-0.5 text-sm font-semibold">Promoción {numeroARomano(datos.promocion_actual)} ({datos.promocion_actual}ª)</p>
@@ -141,7 +142,7 @@ export default function AdminDashboard() {
           {datos.total_graduados_nivel_4 != null && (
             <button
               onClick={() => nav('/admin/reportes?evento=4')}
-              className="flex min-w-[170px] flex-1 basis-0 md:min-w-0 items-center gap-3.5 border-[#FBF6EC]/15 px-3.5 py-4 text-left transition hover:bg-white/5 lg:border-r"
+              className="flex min-w-[170px] flex-1 basis-0 md:min-w-0 items-center gap-3.5 border-[#F1F4F7]/15 px-3.5 py-4 text-left transition hover:bg-white/5 lg:border-r"
             >
               <span className="text-2xl" aria-hidden="true">🎓</span>
               <div>
@@ -153,7 +154,7 @@ export default function AdminDashboard() {
           {datos.total_sin_requisitos != null && (
             <button
               onClick={() => nav('/admin/diplomas/sin-requisitos')}
-              className="flex min-w-[170px] flex-1 basis-0 md:min-w-0 items-center gap-3.5 border-[#FBF6EC]/15 px-3.5 py-4 text-left transition hover:bg-white/5 lg:border-r"
+              className="flex min-w-[170px] flex-1 basis-0 md:min-w-0 items-center gap-3.5 border-[#F1F4F7]/15 px-3.5 py-4 text-left transition hover:bg-white/5 lg:border-r"
             >
               <span className="text-2xl" aria-hidden="true">📋</span>
               <div>
@@ -163,7 +164,7 @@ export default function AdminDashboard() {
             </button>
           )}
           {datos.ultimo_informe && (
-            <div className="flex min-w-[250px] flex-[1.5_1_0] md:min-w-0 items-center justify-between gap-3 border-[#FBF6EC]/15 px-3.5 py-4 lg:border-r">
+            <div className="flex min-w-[250px] flex-[1.5_1_0] md:min-w-0 items-center justify-between gap-3 border-[#F1F4F7]/15 px-3.5 py-4 lg:border-r">
               <div>
                 <p className={claseEtiquetaFranja}>Informe {datos.ultimo_informe.congelado ? 'de cierre' : 'en vivo'} JDN</p>
                 <p className="mt-0.5 text-sm font-semibold">Nivel {numeroARomano(datos.ultimo_informe.evento_orden)}</p>
@@ -207,13 +208,15 @@ export default function AdminDashboard() {
         </div>
       )}
 
+      <TarjetaInformeAnual />
+
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        <Tarjeta titulo="Total histórico" valor={datos.total_participantes} nota="Todos los registros" color="#9A6136"
+        <Tarjeta titulo="Total histórico" valor={datos.total_participantes} nota="Todos los registros" color="#0F766E"
           onClick={() => nav('/admin/reportes?evento=todos')} />
         {datos.por_evento.map((e, i) => (
           <Tarjeta key={e.orden} titulo={`${e.es_actual ? '⭐ ' : ''}Nivel ${e.orden} · Ciclo #${e.ciclo_actual}`} valor={e.total_ciclo_actual}
             nota={`${e.total_inscritos} histórico`} desercion={e.desercion}
-            color={['#C9932F', '#F59D24', '#2F5D3A', '#9A6136'][i % 4]}
+            color={['#2BB5A0', '#4F8EF7', '#F59E0B', '#8B5CF6'][i % 4]}
             onClick={() => nav(`/admin/reportes?evento=${e.orden}&alcance=ciclo_actual`)} />
         ))}
         {tiposEspeciales.length > 0 && (
@@ -232,7 +235,7 @@ export default function AdminDashboard() {
       </div>
 
       {promociones.length > 0 && (
-        <div className="rounded-2xl border border-ink/10 border-l-4 border-l-[#C9932F] bg-white p-4 shadow-sm">
+        <div className="rounded-2xl border border-ink/10 border-l-4 border-l-[#14A08C] bg-white p-4 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="font-semibold text-ink">🎓 Graduados por promoción</p>
@@ -265,7 +268,7 @@ export default function AdminDashboard() {
                           onClick={() => { setSelectorPromoAbierto(false); setBusquedaPromo(''); irPromocion(p.promocion); }}
                           className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm hover:bg-gold/10"
                         >
-                          <span className="font-display font-bold text-gold">Promoción {etiquetaPromocion(p.promocion)}</span>
+                          <span className="font-display font-bold text-palm">Promoción {etiquetaPromocion(p.promocion)}</span>
                           <span className="text-xs text-ink/50">{p.total}</span>
                         </button>
                       </li>
@@ -287,8 +290,8 @@ export default function AdminDashboard() {
                   className="group flex h-[112px] min-w-[44px] flex-1 flex-col items-center justify-end gap-1"
                 >
                   <span className="text-xs font-semibold text-ink">{p.total}</span>
-                  <span className="w-full max-w-[38px] rounded-t-md bg-[#C9932F] transition group-hover:bg-[#B3811F]" style={{ height: alto }} />
-                  <b className="font-display text-sm text-[#8A5F12]">{etiquetaPromocion(p.promocion)}</b>
+                  <span className="w-full max-w-[38px] rounded-t-md bg-[#14A08C] transition group-hover:bg-[#B3811F]" style={{ height: alto }} />
+                  <b className="font-display text-sm text-[#0F766E]">{etiquetaPromocion(p.promocion)}</b>
                 </button>
               );
             })}
@@ -296,7 +299,7 @@ export default function AdminDashboard() {
         </div>
       )}
 
-      <div className="rounded-2xl border border-ink/10 border-l-4 border-l-[#2F5D3A] bg-white p-5 shadow-sm">
+      <div className="rounded-2xl border border-ink/10 border-l-4 border-l-[#0F766E] bg-white p-5 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="mb-1 font-semibold text-ink">🗺️ Mapa de Honduras</p>
@@ -339,7 +342,7 @@ export default function AdminDashboard() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-ink/10 border-l-4 border-l-[#C9932F] bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-ink/10 border-l-4 border-l-[#14A08C] bg-white p-5 shadow-sm">
           <p className="mb-4 font-semibold text-ink">Embudo de avance por nivel</p>
           <ResponsiveContainer width="100%" height={260}>
             <BarChart data={datos.embudo} onClick={(e) => e?.activeLabel && nav(`/admin/participantes?evento=${e.activeLabel}`)}>
@@ -347,12 +350,12 @@ export default function AdminDashboard() {
               <XAxis dataKey="orden" tickFormatter={v => `Nivel ${v}`} fontSize={12} />
               <YAxis fontSize={12} />
               <Tooltip labelFormatter={v => `Nivel ${v}`} />
-              <Bar dataKey="total" radius={[6, 6, 0, 0]} fill="#C9932F" className="cursor-pointer" />
+              <Bar dataKey="total" radius={[6, 6, 0, 0]} fill="#14A08C" className="cursor-pointer" />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
-        <div className="rounded-2xl border border-ink/10 border-l-4 border-l-[#9A6136] bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-ink/10 border-l-4 border-l-[#0F766E] bg-white p-5 shadow-sm">
           <p className="mb-4 font-semibold text-ink">Distribución de participantes por nivel</p>
           <ResponsiveContainer width="100%" height={260}>
             <PieChart>
@@ -375,7 +378,7 @@ export default function AdminDashboard() {
           </ResponsiveContainer>
         </div>
 
-        <div className="rounded-2xl border border-ink/10 border-l-4 border-l-[#2F5D3A] bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-ink/10 border-l-4 border-l-[#0F766E] bg-white p-5 shadow-sm">
           <p className="mb-4 font-semibold text-ink">Participantes por zona</p>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={datos.por_zona.slice(0, 12)} layout="vertical" margin={{ left: 40 }}>
@@ -383,7 +386,7 @@ export default function AdminDashboard() {
               <XAxis type="number" fontSize={12} allowDecimals={false} />
               <YAxis type="category" dataKey="zona" fontSize={10} width={110} />
               <Tooltip />
-              <Bar dataKey="total" radius={[0, 6, 6, 0]} fill="#2F5D3A" />
+              <Bar dataKey="total" radius={[0, 6, 6, 0]} fill="#0F766E" />
             </BarChart>
           </ResponsiveContainer>
         </div>

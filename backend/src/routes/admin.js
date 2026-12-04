@@ -9,6 +9,7 @@ import { normalizarIdentificacion, validarPasaporte, validarDniHn, validarFechaN
 import { guardarEnPapelera, guardarParticipanteEnPapelera } from '../papelera.js';
 import { regenerarPin } from '../pinSeguridad.js';
 import { obtenerOCrearEnlaceEnVivo } from '../enlaceEnVivo.js';
+import { aniosConDatos, obtenerOCrearInformeAnual, congelarInformeAnual } from '../informeAnual.js';
 import {
   obtenerOCrearInforme, congelarInformesDeNivel, congelarTodosLosNoCongelados, obtenerInformePorToken
 } from '../informesCierre.js';
@@ -497,6 +498,26 @@ router.get('/informes/:token', async (req, res) => {
   const informe = await obtenerInformePorToken(req.params.token);
   if (!informe) return res.status(404).json({ error: 'Informe no encontrado.' });
   res.json(informe);
+});
+
+// ---- Informe anual: años disponibles, enlace del año y congelado manual ----
+router.get('/informe-anual/anios', async (req, res) => {
+  res.json({ anios: await aniosConDatos() });
+});
+
+router.get('/informe-anual/:anio', async (req, res) => {
+  const anio = parseInt(req.params.anio, 10);
+  if (!Number.isInteger(anio) || anio < 2000 || anio > 2100) return res.status(400).json({ error: 'Año inválido.' });
+  const fila = await obtenerOCrearInformeAnual(anio);
+  res.json({ anio: fila.anio, token: fila.token, congelado: fila.congelado, congelado_en: fila.congelado_en });
+});
+
+router.post('/informe-anual/:anio/congelar', requireSuperAdmin, async (req, res) => {
+  const anio = parseInt(req.params.anio, 10);
+  if (!Number.isInteger(anio)) return res.status(400).json({ error: 'Año inválido.' });
+  const fila = await obtenerOCrearInformeAnual(anio);
+  await congelarInformeAnual(fila);
+  res.json({ mensaje: `El informe ${anio} quedó congelado: sus datos ya no cambian.` });
 });
 
 // POST /api/admin/promocion/avanzar -> avanza la promoción actual en +1 (ej. de V a VI)
@@ -1173,11 +1194,11 @@ router.get('/eventos/:orden/cumpleaneros/pdf', requireModulo('participantes', 'c
 
   function encabezadoPagina() {
     doc.font('Helvetica-Bold').fillColor('#1F3464').fontSize(16).text(t('SFL · FIHNEC'), margenX, 18, { lineBreak: false });
-    doc.fontSize(10).fillColor('#9A6136').text(t(`Cumpleañeros — ${evento.nombre}`), margenX, 40, { lineBreak: false });
+    doc.fontSize(10).fillColor('#0F766E').text(t(`Cumpleañeros — ${evento.nombre}`), margenX, 40, { lineBreak: false });
     const w = 220;
     const xT = ancho - margenX - w;
     doc.fontSize(10).fillColor('#1F3464').text(`TOTAL CUMPLEAÑEROS: ${total}`, xT, 18, { width: w, align: 'right', lineBreak: false });
-    doc.fillColor('#9A6136').text(`DEL ${fechaDMA(evento.fecha_inicio)} AL ${fechaDMA(evento.fecha_fin)}`, xT, 34, { width: w, align: 'right', lineBreak: false });
+    doc.fillColor('#0F766E').text(`DEL ${fechaDMA(evento.fecha_inicio)} AL ${fechaDMA(evento.fecha_fin)}`, xT, 34, { width: w, align: 'right', lineBreak: false });
     doc.font('Helvetica');
     doc.moveTo(0, 70).lineTo(ancho, 70).lineWidth(3).strokeColor('#1F3464').stroke();
     doc.lineWidth(1);
@@ -1213,7 +1234,7 @@ router.get('/eventos/:orden/cumpleaneros/pdf', requireModulo('participantes', 'c
   grupos.forEach((g) => {
     if (doc.y + 40 > doc.page.height - 40) nuevaPagina();
     const yDia = doc.y;
-    doc.rect(x0, yDia - 2, anchoTabla, 14).fill('#FDF2C4');
+    doc.rect(x0, yDia - 2, anchoTabla, 14).fill('#D3F0EA');
     doc.font('Helvetica-Bold').fontSize(8).fillColor('#1F3464');
     doc.text(t(`${textoDiaCumple(g.dia)} · ${g.items.length}`), x0 + 4, yDia + 1, { width: anchoTabla - 8, lineBreak: false });
     doc.font('Helvetica');
