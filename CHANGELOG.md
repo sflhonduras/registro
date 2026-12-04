@@ -1,5 +1,11 @@
 # Historial de versiones — Sistema SFL FIHNEC
 
+v1.10.0 — 3 de diciembre de 2026
+Informe anual: ahora cuenta por edición (nivel + fecha del evento) en lugar de por ciclo; los ciclos históricos ya no inflan las cifras de 2026
+Informe anual: la tabla muestra la fecha de cada edición, y "Registrados" incluye a quienes ya tienen fecha de graduación
+Informe anual: la deserción se calcula por edición (graduados de la edición anterior del nivel previo que no se inscribieron) y el total es ponderado, no un promedio simple
+Informe anual: encabezado más claro y formal (fondo blanco, filete turquesa) y una leyenda bajo cada cifra que explica qué significa
+
 v1.9.0 — 3 de diciembre de 2026
 Participantes: los filtros de tipo y departamento ahora aparecen solo en la pestaña "Todos los participantes"
 Participantes: el botón "Escanear QR" pasó junto a la pestaña "Cumpleañeros" y la casilla "Imprimir etiqueta" a la esquina superior derecha

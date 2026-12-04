@@ -42,15 +42,6 @@ function TarjetaCategoria({ titulo, conRequisito, sinRequisito, color }) {
   );
 }
 
-function Kpi({ valor, etiqueta }) {
-  return (
-    <div className="rounded-xl bg-white/10 px-3 py-3 text-center">
-      <p className="font-display text-3xl font-bold">{valor}</p>
-      <p className="mt-0.5 text-xs text-white/60">{etiqueta}</p>
-    </div>
-  );
-}
-
 function fusionarPorDepartamento(cr, sr) {
   const mapa = {};
   for (const f of cr || []) mapa[f.etiqueta] = (mapa[f.etiqueta] || 0) + f.total;
@@ -92,25 +83,27 @@ export default function InformeAnual() {
   return (
     <div className="min-h-screen bg-parchment">
       <div className="mx-auto max-w-5xl px-6 py-12">
-        <div className="rounded-2xl bg-night p-6 text-center text-white">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-light">FIHNEC · Informe anual</p>
-          <h1 className="mt-2 font-display text-4xl font-bold">SFL Hombres {datos.anio}</h1>
-          <div className="mt-3 flex justify-center">
-            {datos.congelado ? (
-              <span className="rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold text-white/70">
-                Cerrado el {fecha(datos.congelado_en)} · los datos no cambian
-              </span>
-            ) : (
-              <span className="rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold text-gold-light">
-                ● En vivo — se actualiza automáticamente hasta que termine el año
-              </span>
-            )}
-          </div>
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Kpi valor={datos.totales.inscritos} etiqueta="Inscritos" />
-            <Kpi valor={datos.totales.registrados} etiqueta="Registrados" />
-            <Kpi valor={datos.totales.graduados} etiqueta="Graduados" />
-            <Kpi valor={pct(datos.totales.porcentaje_desercion)} etiqueta="Deserción promedio" />
+        <div className="rounded-xl border border-ink/10 border-t-4 border-t-gold bg-white px-5 py-7 text-center shadow-sm">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-ink/50">FIHNEC · Informe anual</p>
+          <h1 className="mt-2 font-display text-4xl font-bold text-ink">SFL Hombres {datos.anio}</h1>
+          <p className="mt-1 text-xs text-ink/50">
+            {datos.congelado
+              ? `Cerrado el ${fecha(datos.congelado_en)} · los datos no cambian`
+              : <><span className="text-gold">●</span> En vivo — se actualiza automáticamente hasta que termine el año</>}
+          </p>
+          <div className="mt-6 grid grid-cols-2 gap-y-6 sm:grid-cols-4">
+            {[
+              [datos.totales.inscritos, 'Inscritos', 'Personas que se anotaron en las ediciones del año'],
+              [datos.totales.registrados, 'Registrados', 'Personas que llegaron al evento, con y sin requisito'],
+              [datos.totales.graduados, 'Graduados', 'Personas que terminaron el nivel y recibieron su graduación'],
+              [pct(datos.totales.porcentaje_desercion), 'Deserción promedio', 'Graduados del nivel anterior que no continuaron']
+            ].map(([valor, etiqueta, leyenda], i) => (
+              <div key={etiqueta} className={`px-3 ${i % 2 === 1 ? 'border-l border-ink/10' : ''} ${i > 0 ? 'sm:border-l sm:border-ink/10' : ''}`}>
+                <p className="font-display text-4xl font-bold text-ink">{valor}</p>
+                <p className="mt-0.5 text-xs font-semibold uppercase tracking-wide text-ink">{etiqueta}</p>
+                <p className="mt-1 text-[11.5px] leading-snug text-ink/50">{leyenda}</p>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -119,14 +112,14 @@ export default function InformeAnual() {
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-ink/10 text-xs text-ink/50">
-                {['Nivel', 'Ciclo', 'Inscritos', 'Registrados', 'Sin req.', 'Graduados', '% Deserción'].map(h => <th key={h} className={`${celda} font-semibold`}>{h}</th>)}
+                {['Nivel', 'Fecha', 'Inscritos', 'Registrados', 'Sin req.', 'Graduados', '% Deserción'].map(h => <th key={h} className={`${celda} font-semibold`}>{h}</th>)}
               </tr>
             </thead>
             <tbody>
               {datos.niveles.map(n => (
-                <tr key={`${n.orden}-${n.ciclo}`} className="border-b border-ink/5">
+                <tr key={`${n.orden}-${n.fecha}`} className="border-b border-ink/5">
                   <td className={`${celda} font-semibold`}>SFL {numeroARomano(n.orden)}</td>
-                  <td className={celda}>{n.ciclo}</td>
+                  <td className={celda}>{n.fecha ? n.fecha.split('-').reverse().join('/') : ''}</td>
                   <td className={celda}>{n.inscritos}</td>
                   <td className={celda}>{n.registrados}</td>
                   <td className={celda}>{n.sin_requisitos}</td>

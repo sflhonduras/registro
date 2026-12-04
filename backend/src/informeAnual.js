@@ -3,10 +3,19 @@ import xlsx from 'xlsx';
 import pptxgen from 'pptxgenjs';
 import { query } from './db.js';
 
-// El año de una inscripción es el de su fecha de graduación; si todavía no se gradúa, el año
-// en que se registró (hora de Honduras).
-const ANIO_SQL = `COALESCE(EXTRACT(YEAR FROM i.fecha_graduacion)::int,
-  EXTRACT(YEAR FROM (i.registrado_en AT TIME ZONE 'America/Tegucigalpa'))::int)`;
+// Una "edición" es un nivel en una fecha de evento. La fecha de cada inscripción es su fecha de
+// graduación; si todavía no se gradúa, la última fecha de graduación de su ciclo (ciclos 2 en
+// adelante). El ciclo 1 es histórico y mezcla años: sin fecha de graduación no se asigna a ningún año.
+const BASE = `(SELECT i.id, i.participante_id, i.ciclo, i.registrado_presencial, i.fecha_graduacion, e.orden, e.nombre,
+    COALESCE(i.fecha_graduacion, CASE WHEN i.ciclo > 1 THEN ed.fecha END) AS fecha_ed
+  FROM inscripciones i
+  JOIN eventos e ON e.id = i.evento_id
+  LEFT JOIN (SELECT evento_id, ciclo, MAX(fecha_graduacion) AS fecha FROM inscripciones
+             WHERE fecha_graduacion IS NOT NULL GROUP BY evento_id, ciclo) ed
+    ON ed.evento_id = i.evento_id AND ed.ciclo = i.ciclo) b`;
+const ANIO_SQL = 'EXTRACT(YEAR FROM b.fecha_ed)::int';
+// Asistió: marcó presencial o tiene fecha de graduación (los ciclos cerrados pierden la marca presencial).
+const ASISTIO = '(b.registrado_presencial OR b.fecha_graduacion IS NOT NULL)';
 
 const COLUMNAS = ['estado_civil', 'cargo_fihnec', 'departamento'];
 
@@ -17,10 +26,9 @@ function anioActualHN() {
 async function distribucionConRequisito(columna, anio, orden) {
   const { rows } = await query(
     `SELECT COALESCE(p.${columna}, 'No especifica') AS etiqueta, COUNT(*)::int AS total
-     FROM inscripciones i
-     JOIN participantes p ON p.id = i.participante_id
-     JOIN eventos e ON e.id = i.evento_id
-     WHERE i.registrado_presencial = TRUE AND ${ANIO_SQL} = $1 AND ($2::int IS NULL OR e.orden = $2)
+     FROM ${BASE}
+     JOIN participantes p ON p.id = b.participante_id
+     WHERE ${ASISTIO} AND ${ANIO_SQL} = $1 AND ($2::int IS NULL OR b.orden = $2)
      GROUP BY etiqueta ORDER BY total DESC`,
     [anio, orden]
   );
@@ -48,13 +56,14 @@ async function distribucionSinRequisito(columna, pares, orden) {
 
 export async function calcularSnapshotAnual(anio) {
   const { rows: grupos } = await query(
-    `SELECT e.orden, e.nombre, i.ciclo,
+    `SELECT b.orden, MAX(b.nombre) AS nombre, to_char(b.fecha_ed, 'YYYY-MM-DD') AS fecha,
+            MODE() WITHIN GROUP (ORDER BY b.ciclo)::int AS ciclo,
             COUNT(*)::int AS inscritos,
-            COUNT(*) FILTER (WHERE i.registrado_presencial)::int AS registrados,
-            COUNT(*) FILTER (WHERE i.fecha_graduacion IS NOT NULL)::int AS graduados
-     FROM inscripciones i JOIN eventos e ON e.id = i.evento_id
+            COUNT(*) FILTER (WHERE ${ASISTIO})::int AS registrados,
+            COUNT(*) FILTER (WHERE b.fecha_graduacion IS NOT NULL)::int AS graduados
+     FROM ${BASE}
      WHERE ${ANIO_SQL} = $1
-     GROUP BY e.orden, e.nombre, i.ciclo ORDER BY e.orden, i.ciclo`,
+     GROUP BY b.orden, b.fecha_ed ORDER BY b.fecha_ed, b.orden`,
     [anio]
   );
   const pares = grupos.map(g => ({ orden: g.orden, ciclo: g.ciclo }));
@@ -68,22 +77,25 @@ export async function calcularSnapshotAnual(anio) {
       [g.orden, g.ciclo]
     );
     const sinRequisitos = sr[0]?.total || 0;
+    // Deserción: graduados de la edición anterior del nivel previo que nunca se inscribieron en este nivel.
     let desercion = null;
     if (g.orden >= 2) {
       const { rows } = await query(
         `SELECT COUNT(*)::int AS total
-         FROM eventos e_prev
-         JOIN inscripciones i_prev ON i_prev.evento_id = e_prev.id AND i_prev.fecha_graduacion IS NOT NULL
-         WHERE e_prev.orden = $1 AND EXTRACT(YEAR FROM i_prev.fecha_graduacion)::int = $2
-           AND NOT EXISTS (SELECT 1 FROM inscripciones i_cur JOIN eventos e_cur ON e_cur.id = i_cur.evento_id
-                           WHERE i_cur.participante_id = i_prev.participante_id AND e_cur.orden = $3)`,
-        [g.orden - 1, anio, g.orden]
+         FROM inscripciones ip JOIN eventos ep ON ep.id = ip.evento_id
+         WHERE ep.orden = $1
+           AND ip.fecha_graduacion = (SELECT MAX(i3.fecha_graduacion) FROM inscripciones i3
+                                      JOIN eventos e3 ON e3.id = i3.evento_id
+                                      WHERE e3.orden = $1 AND i3.fecha_graduacion < $2::date)
+           AND NOT EXISTS (SELECT 1 FROM inscripciones ic JOIN eventos ec ON ec.id = ic.evento_id
+                           WHERE ic.participante_id = ip.participante_id AND ec.orden = $3)`,
+        [g.orden - 1, g.fecha, g.orden]
       );
       desercion = rows[0]?.total || 0;
     }
     const registrados = g.registrados + sinRequisitos;
     niveles.push({
-      orden: g.orden, nombre: g.nombre, ciclo: g.ciclo,
+      orden: g.orden, nombre: g.nombre, fecha: g.fecha, ciclo: g.ciclo,
       inscritos: g.inscritos, registrados, sin_requisitos: sinRequisitos, graduados: g.graduados,
       desercion,
       porcentaje_desercion: (desercion !== null && registrados + desercion > 0)
@@ -92,10 +104,12 @@ export async function calcularSnapshotAnual(anio) {
   }
 
   const sum = (k) => niveles.reduce((s, n) => s + n[k], 0);
-  const conDes = niveles.filter(n => n.porcentaje_desercion != null);
+  const conDes = niveles.filter(n => n.desercion !== null);
+  const desTot = conDes.reduce((a, n) => a + n.desercion, 0);
+  const regTot = conDes.reduce((a, n) => a + n.registrados, 0);
   const totales = {
     inscritos: sum('inscritos'), registrados: sum('registrados'), sin_requisitos: sum('sin_requisitos'), graduados: sum('graduados'),
-    porcentaje_desercion: conDes.length ? Math.round(conDes.reduce((s, n) => s + n.porcentaje_desercion, 0) / conDes.length * 10) / 10 : null
+    porcentaje_desercion: (desTot + regTot) > 0 ? Math.round((desTot / (desTot + regTot)) * 1000) / 10 : null
   };
 
   const perfil = async (orden) => {
@@ -142,9 +156,7 @@ export async function obtenerInformeAnualPorToken(token) {
 }
 
 export async function aniosConDatos() {
-  const { rows } = await query(
-    `SELECT DISTINCT ${ANIO_SQL} AS anio FROM inscripciones i ORDER BY anio DESC`
-  );
+  const { rows } = await query(`SELECT DISTINCT ${ANIO_SQL} AS anio FROM ${BASE} ORDER BY anio DESC`);
   const anios = rows.map(r => r.anio).filter(Boolean);
   const actual = anioActualHN();
   if (!anios.includes(actual)) anios.unshift(actual);
@@ -152,14 +164,15 @@ export async function aniosConDatos() {
 }
 
 const ROMANO = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV' };
+const fechaCorta = (f) => f ? f.split('-').reverse().join('/') : '';
 
 export function generarExcelAnual(d) {
   const wb = xlsx.utils.book_new();
   const filas = d.niveles.map(n => ({
-    Nivel: `SFL ${ROMANO[n.orden] || n.orden}`, Ciclo: n.ciclo, Inscritos: n.inscritos, Registrados: n.registrados,
+    Nivel: `SFL ${ROMANO[n.orden] || n.orden}`, Fecha: fechaCorta(n.fecha), Inscritos: n.inscritos, Registrados: n.registrados,
     'Sin requisito': n.sin_requisitos, Graduados: n.graduados, 'Deserción': n.desercion ?? '', '% Deserción': n.porcentaje_desercion ?? ''
   }));
-  filas.push({ Nivel: 'TOTAL', Ciclo: '', Inscritos: d.totales.inscritos, Registrados: d.totales.registrados,
+  filas.push({ Nivel: 'TOTAL', Fecha: '', Inscritos: d.totales.inscritos, Registrados: d.totales.registrados,
     'Sin requisito': d.totales.sin_requisitos, Graduados: d.totales.graduados, 'Deserción': '', '% Deserción': d.totales.porcentaje_desercion ?? '' });
   xlsx.utils.book_append_sheet(wb, xlsx.utils.json_to_sheet(filas), 'Resumen por nivel');
   const nombres = { estado_civil: 'Estado civil', cargo_fihnec: 'Cargo en FIHNEC', departamento: 'Departamento' };
@@ -197,10 +210,10 @@ export async function generarPptxAnual(d) {
 
   s = nuevo();
   s.addText('Resumen por nivel', { x: 0.6, y: 0.45, w: 10, h: 0.6, fontFace: 'Calibri', fontSize: 26, color: BLANCO, bold: true });
-  const enc = ['Nivel', 'Ciclo', 'Inscritos', 'Registrados', 'Sin req.', 'Graduados', '% Deserción'];
+  const enc = ['Nivel', 'Fecha', 'Inscritos', 'Registrados', 'Sin req.', 'Graduados', '% Deserción'];
   const cab = enc.map(t => ({ text: t, options: { bold: true, color: NEGRO, fill: { color: ACENTO }, align: 'center' } }));
   const celda = (t, o = {}) => ({ text: String(t), options: { color: BLANCO, align: 'center', ...o } });
-  const filas = d.niveles.map(n => [`SFL ${ROMANO[n.orden] || n.orden}`, n.ciclo, n.inscritos, n.registrados, n.sin_requisitos, n.graduados,
+  const filas = d.niveles.map(n => [`SFL ${ROMANO[n.orden] || n.orden}`, fechaCorta(n.fecha), n.inscritos, n.registrados, n.sin_requisitos, n.graduados,
     n.porcentaje_desercion != null ? `${n.porcentaje_desercion}%` : '—'].map(t => celda(t)));
   filas.push(['TOTAL', '', d.totales.inscritos, d.totales.registrados, d.totales.sin_requisitos, d.totales.graduados,
     d.totales.porcentaje_desercion != null ? `${d.totales.porcentaje_desercion}%` : '—'].map(t => celda(t, { bold: true, color: CREMA })));
